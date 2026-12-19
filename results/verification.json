@@ -1,0 +1,355 @@
+{
+  "ast_audit_self": [
+    0,
+    0,
+    0
+  ],
+  "ast_audit": {
+    "scripts/check_tex_parity.py": [
+      0,
+      0,
+      0
+    ],
+    "scripts/verify_zero_float.py": [
+      0,
+      0,
+      0
+    ],
+    "tests/test_cfgz.py": [
+      0,
+      0,
+      0
+    ]
+  },
+  "parabolic_cut_checks": {
+    "S3xS4_a3": 4047,
+    "S4xS3_a4": 4047,
+    "S2xS5_a2": 1305
+  },
+  "interval_vns_stats": [
+    {
+      "n": 2,
+      "size": 2,
+      "pairs": 3,
+      "distinct_factor_multisets": 1,
+      "max_k": 0,
+      "max_h": 0,
+      "max_sum_h_minus_1": 0
+    },
+    {
+      "n": 3,
+      "size": 6,
+      "pairs": 19,
+      "distinct_factor_multisets": 2,
+      "max_k": 1,
+      "max_h": 2,
+      "max_sum_h_minus_1": 1
+    },
+    {
+      "n": 4,
+      "size": 18,
+      "pairs": 119,
+      "distinct_factor_multisets": 3,
+      "max_k": 1,
+      "max_h": 3,
+      "max_sum_h_minus_1": 2
+    },
+    {
+      "n": 5,
+      "size": 54,
+      "pairs": 743,
+      "distinct_factor_multisets": 5,
+      "max_k": 2,
+      "max_h": 4,
+      "max_sum_h_minus_1": 3
+    },
+    {
+      "n": 6,
+      "size": 162,
+      "pairs": 4635,
+      "distinct_factor_multisets": 7,
+      "max_k": 2,
+      "max_h": 5,
+      "max_sum_h_minus_1": 4
+    },
+    {
+      "n": 7,
+      "size": 486,
+      "pairs": 28907,
+      "distinct_factor_multisets": 11,
+      "max_k": 3,
+      "max_h": 6,
+      "max_sum_h_minus_1": 5
+    }
+  ],
+  "interval_vn_n8": {
+    "n": 8,
+    "size": 1394,
+    "pairs": 149021,
+    "distinct_factor_multisets": 11
+  },
+  "r_ord_pairs_checked_n_le_6": 5519,
+  "lemma_stats": [
+    {
+      "n": 3,
+      "size_vn": 4,
+      "size_vns": 6,
+      "case3": 1,
+      "c4a": 2,
+      "c4b": 1
+    },
+    {
+      "n": 4,
+      "size_vn": 14,
+      "size_vns": 18,
+      "case3": 5,
+      "c4a": 4,
+      "c4b": 5
+    },
+    {
+      "n": 5,
+      "size_vn": 46,
+      "size_vns": 54,
+      "case3": 19,
+      "c4a": 8,
+      "c4b": 19
+    },
+    {
+      "n": 6,
+      "size_vn": 146,
+      "size_vns": 162,
+      "case3": 65,
+      "c4a": 16,
+      "c4b": 65
+    },
+    {
+      "n": 7,
+      "size_vn": 454,
+      "size_vns": 486,
+      "case3": 211,
+      "c4a": 32,
+      "c4b": 211
+    },
+    {
+      "n": 8,
+      "size_vn": 1394,
+      "size_vns": 1458,
+      "case3": 665,
+      "c4a": 64,
+      "c4b": 665
+    }
+  ],
+  "examples": [
+    {
+      "n": 4,
+      "u": "1234",
+      "v": "3412",
+      "g": 4,
+      "factors": [
+        2
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 4,
+      "u": "1234",
+      "v": "3421",
+      "g": 5,
+      "factors": [
+        3
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 6,
+      "u": "123456",
+      "v": "325614",
+      "g": 7,
+      "factors": [
+        2,
+        2
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 6,
+      "u": "123456",
+      "v": "341652",
+      "g": 7,
+      "factors": [
+        2,
+        2
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 7,
+      "u": "1234567",
+      "v": "3256714",
+      "g": 9,
+      "factors": [
+        2,
+        3
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 7,
+      "u": "1236457",
+      "v": "3256714",
+      "g": 7,
+      "factors": [
+        2,
+        2
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 8,
+      "u": "12345678",
+      "v": "14365872",
+      "g": 9,
+      "factors": [
+        2,
+        2,
+        2
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 8,
+      "u": "12345678",
+      "v": "14367852",
+      "g": 10,
+      "factors": [
+        2,
+        4
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4,
+        0,
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 8,
+      "u": "12345678",
+      "v": "34567812",
+      "g": 12,
+      "factors": [
+        6
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        6,
+        0,
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 8,
+      "u": "12345678",
+      "v": "34567821",
+      "g": 13,
+      "factors": [
+        7
+      ],
+      "r_tilde_coeffs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        10,
+        0,
+        6,
+        0,
+        1
+      ]
+    }
+  ],
+  "status": "PASS"
+}

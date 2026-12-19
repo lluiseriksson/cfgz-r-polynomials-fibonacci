@@ -1,0 +1,8 @@
+lean/.lake/
+lean/lake-manifest.json
+__pycache__/
+.pytest_cache/
+results/tex*.log
+paper/*.aux
+paper/*.log
+paper/*.out
