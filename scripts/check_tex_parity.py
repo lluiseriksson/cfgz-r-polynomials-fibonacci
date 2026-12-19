@@ -68,6 +68,9 @@ def main():
     assert int(r8[1]) == vn8["size"]
     assert int(r8[2]) == vn8["pairs"]
     assert int(r8[3]) == vn8["distinct_factor_multisets"]
+    assert int(r8[4]) == vn8["max_k"]
+    assert int(r8[5]) == vn8["max_h"]
+    assert int(r8[6]) == vn8["max_sum_h_minus_1"]
 
     # 2. Parse Table 2 (tab:examples)
     body2 = extract_table_body(tex, "tab:examples")
@@ -110,10 +113,12 @@ def main():
     )
 
     # 4. Check hp_check numbers appear in main.tex
-    e1 = hp["chebyshev_max_rel_err"].replace("e-51", r" \times 10^{-51}")
-    e2 = hp["examples_max_rel_err"].replace("e-51", r" \times 10^{-51}")
+    e1 = hp["chebyshev_max_norm_abs_err"].replace("e-51", r" \times 10^{-51}")
+    e2 = hp["examples_max_norm_abs_err"].replace("e-51", r" \times 10^{-51}")
+    ez = hp["exact_zero_max_abs_err"].replace("e-51", r" \times 10^{-51}").replace("e-50", r" \times 10^{-50}")
     assert e1 in tex, f"Missing {e1} in main.tex"
     assert e2 in tex, f"Missing {e2} in main.tex"
+    assert ez in tex, f"Missing {ez} in main.tex"
 
     print(
         f"TEX_PARITY_OK: tab_enum={len(rows1)} tab_examples={len(rows2)} "

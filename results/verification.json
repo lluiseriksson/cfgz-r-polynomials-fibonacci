@@ -2,10 +2,14 @@
   "ast_audit_self": [
     0,
     0,
+    0,
+    0,
     0
   ],
   "ast_audit": {
     "scripts/check_tex_parity.py": [
+      0,
+      0,
       0,
       0,
       0
@@ -13,13 +17,24 @@
     "scripts/verify_zero_float.py": [
       0,
       0,
+      0,
+      0,
       0
     ],
     "tests/test_cfgz.py": [
       0,
       0,
+      0,
+      0,
       0
     ]
+  },
+  "all_reduced_subwords_checked": {
+    "Omega_3": 4,
+    "Omega_4": 15,
+    "Omega_5": 55,
+    "Omega_6": 200,
+    "Omega_7": 725
   },
   "parabolic_cut_checks": {
     "S3xS4_a3": 4047,
@@ -86,7 +101,10 @@
     "n": 8,
     "size": 1394,
     "pairs": 149021,
-    "distinct_factor_multisets": 11
+    "distinct_factor_multisets": 11,
+    "max_k": 3,
+    "max_h": 6,
+    "max_sum_h_minus_1": 5
   },
   "r_ord_pairs_checked_n_le_6": 5519,
   "lemma_stats": [

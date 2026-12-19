@@ -10,8 +10,8 @@ import verify_zero_float as v
 
 
 def test_ast_zero_float_self():
-    assert v.check_ast_zero_float(os.path.join(ROOT, "scripts", "verify_zero_float.py")) == (0, 0, 0)
-    assert v.check_ast_zero_float(os.path.abspath(__file__)) == (0, 0, 0)
+    assert v.check_ast_zero_float(os.path.join(ROOT, "scripts", "verify_zero_float.py")) == (0, 0, 0, 0, 0)
+    assert v.check_ast_zero_float(os.path.abspath(__file__)) == (0, 0, 0, 0, 0)
 
 
 def test_fib_poly_base_and_linear_coeff():

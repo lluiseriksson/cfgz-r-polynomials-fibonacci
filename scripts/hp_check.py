@@ -46,21 +46,28 @@ def fib_chebyshev_mp(m, t):
 def main():
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     test_ts = [mp.mpf("0.37"), mp.mpf("-0.5"), mp.mpf("2.71828182845904523536")]
-    max_rel_err = mp.mpf(0)
+    max_norm_err = mp.mpf(0)
+    max_zero_abs_err = mp.mpf(0)
+    zero_cases = 0
     for m in range(2, 16):
         coeffs = fib_poly_t_coeffs(m)
         for t in test_ts:
             exact_val = eval_poly_mp(coeffs, t)
             cheb_val = fib_chebyshev_mp(m, t)
-            denom = max(abs(exact_val), mp.mpf(1))
+            if exact_val == 0:
+                zero_cases += 1
+                zerr = abs(exact_val - cheb_val)
+                if zerr > max_zero_abs_err:
+                    max_zero_abs_err = zerr
+            denom = max(mp.mpf(1), abs(exact_val))
             err = abs(exact_val - cheb_val) / denom
-            if err > max_rel_err:
-                max_rel_err = err
+            if err > max_norm_err:
+                max_norm_err = err
         # Verify largest root lies strictly below -1/4
         r_max = -mp.mpf(1) / (4 * (mp.cos(mp.pi / (m + 1)) ** 2))
         assert r_max < -mp.mpf("0.25")
 
-    # Cross-check one non-trivial example from verification.json at q = mp.mpf("1.73205080756887729352")
+    # Cross-check witness examples from verification.json at q = mp.mpf("1.73205080756887729352")
     with open(os.path.join(repo_root, "results", "verification.json"), "r", encoding="utf-8") as f:
         ver = json.load(f)
     q = mp.mpf("1.73205080756887729352")
@@ -71,15 +78,18 @@ def main():
         rhs = q ** row["g"]
         for h in row["factors"]:
             rhs *= fib_chebyshev_mp(h, t)
-        err = abs(lhs - rhs) / max(abs(lhs), mp.mpf(1))
+        err = abs(lhs - rhs) / max(mp.mpf(1), abs(lhs))
         if err > max_ex_err:
             max_ex_err = err
 
     out = {
         "dps": 50,
         "role": "high-precision numerical cross-check (does not establish exactness)",
-        "chebyshev_max_rel_err": mp.nstr(max_rel_err, 6),
-        "examples_max_rel_err": mp.nstr(max_ex_err, 6),
+        "error_metric": "normalized absolute error E(x,y) = |x - y| / max(1, |x|)",
+        "chebyshev_max_norm_abs_err": mp.nstr(max_norm_err, 6),
+        "exact_zero_cases": zero_cases,
+        "exact_zero_max_abs_err": mp.nstr(max_zero_abs_err, 6),
+        "examples_max_norm_abs_err": mp.nstr(max_ex_err, 6),
         "m_range": [2, 15],
         "status": "PASS",
     }
@@ -87,7 +97,11 @@ def main():
     with open(res_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=2)
         f.write("\n")
-    print(f"HP_CHECK dps=50 cheb_err={out['chebyshev_max_rel_err']} ex_err={out['examples_max_rel_err']}")
+    print(
+        f"HP_CHECK dps=50 cheb_norm_err={out['chebyshev_max_norm_abs_err']} "
+        f"zero_cases={zero_cases} zero_abs_err={out['exact_zero_max_abs_err']} "
+        f"ex_norm_err={out['examples_max_norm_abs_err']}"
+    )
 
 
 if __name__ == "__main__":

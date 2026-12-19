@@ -12,13 +12,15 @@ from itertools import permutations
 
 
 def check_ast_zero_float(filepath):
-    """Return (float_literals, float_calls, float_imports) counts for a Python file."""
+    """Return (float_lits, float_calls, float_imps, div_ops, neg_pows) counts."""
     with open(filepath, "r", encoding="utf-8") as f:
         src = f.read()
     tree = ast.parse(src, filename=filepath)
     float_lits = 0
     float_calls = 0
     float_imps = 0
+    div_ops = 0
+    neg_pows = 0
     banned_modules = {"math", "cmath", "numpy", "scipy", "mpmath", "decimal"}
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, (float, complex)):
@@ -35,7 +37,14 @@ def check_ast_zero_float(filepath):
         elif isinstance(node, ast.ImportFrom):
             if node.module and node.module.split(".")[0] in banned_modules:
                 float_imps += 1
-    return (float_lits, float_calls, float_imps)
+        elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+            div_ops += 1
+        elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow):
+            if isinstance(node.right, ast.UnaryOp) and isinstance(node.right.op, ast.USub):
+                neg_pows += 1
+            elif isinstance(node.right, ast.Constant) and isinstance(node.right.value, int) and node.right.value < 0:
+                neg_pows += 1
+    return (float_lits, float_calls, float_imps, div_ops, neg_pows)
 
 
 def apply_s_right(p, i):
@@ -354,7 +363,35 @@ def cfgz_factors(u, v):
 def verify_all():
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ast_counts = check_ast_zero_float(os.path.abspath(__file__))
-    assert ast_counts == (0, 0, 0), f"AST zero-float violated: {ast_counts}"
+    assert ast_counts == (0, 0, 0, 0, 0), f"AST zero-float violated: {ast_counts}"
+
+    # Verify explicit cleared-Fibonacci examples f~_2..f~_5
+    assert fib_poly_q_tilde(2) == (1, -1, 1)
+    assert fib_poly_q_tilde(3) == (1, 0, 1)
+    assert fib_poly_q_tilde(4) == (1, -1, 1, -1, 1)
+    assert fib_poly_q_tilde(5) == poly_mul((1, -1, 1), (1, 1, 1))
+    assert fib_poly_q_tilde(5) == (1, 0, 1, 0, 1)
+
+    # Verify Lemma lem:hblock on ALL reduced subwords of Omega_m for 3 <= m <= 7
+    all_subword_counts = {}
+    for m in range(3, 8):
+        wm = omega_word(m)
+        e = tuple(range(1, m + 1))
+        states = [(e, ())]
+        for idx, s in enumerate(wm):
+            nxt = []
+            for p, bits in states:
+                nxt.append((p, bits + (0,)))
+                if p[s] < p[s + 1]:
+                    nxt.append((apply_s_right(p, s), bits + (1,)))
+            states = nxt
+        for p, bits in states:
+            sw = tuple(wm[i] + 1 for i in range(len(wm)) if bits[i])
+            hm_word = h_stat_from_word(m, sw)
+            hm_block = m - sum(1 for j in range(m - 2) if bits[2 * j] or bits[2 * j + 1])
+            assert hm_word == hm_block
+            assert 2 <= hm_block <= m
+        all_subword_counts[f"Omega_{m}"] = len(states)
 
     # 1. Verify Parabolic Cut Theorem exhaustively on S_3 * S_4 (n=6, a=3) and S_4 * S_3 (n=6, a=4)
     s3 = list(permutations([1, 2, 3]))
@@ -424,6 +461,7 @@ def verify_all():
                 assert len(hs) <= (n - 1) // 2
                 for hi in hs:
                     assert hi <= n - 1
+                assert sum(hi for hi in hs) <= n - 1
                 assert sum(hi - 1 for hi in hs) <= n - 2
                 max_k = max(max_k, len(hs))
                 if hs:
@@ -506,9 +544,14 @@ def verify_all():
                     c4a_count += 1
                 else:
                     c4b_count += 1
-        # Verify Theorem 3 on [e, v_n^*] for n=3..8
+        # Verify Theorem 3 on [e, v_n^*] and a_k = 1 => b_k = 1 on omega_R(v; Omega_n^*) for n=3..8
         elems_s = perms_from_word(n, omega_star_word(n))
+        ws = omega_star_word(n)
         for u in elems_s:
+            bits_s = canonical_right_bits(n, ws, u)
+            for j in range(n - 2):
+                if bits_s[2 * j] == 1:
+                    assert bits_s[2 * j + 1] == 1
             hs = cfgz_factors(u, vns)
             assert len(hs) <= 1
             assert r_tilde(u, vns) == eval_fib_prod_rtilde(2 * n - 3 - inv_count(u), hs)
@@ -527,6 +570,9 @@ def verify_all():
     vn8_elems = perms_from_word(8, omega_word(8))
     vn8_pairs = 0
     vn8_distinct = set()
+    vn8_max_k = 0
+    vn8_max_h = 0
+    vn8_max_sum = 0
     for v in vn8_elems:
         lv = inv_count(v)
         for u in vn8_elems:
@@ -535,10 +581,21 @@ def verify_all():
             vn8_pairs += 1
             hs = cfgz_factors(u, v)
             assert r_tilde(u, v) == eval_fib_prod_rtilde(lv - inv_count(u), hs)
+            assert sum(hi for hi in hs) <= 7
             vn8_distinct.add(tuple(hs))
-    interval_vn_stats.append(
-        {"n": 8, "size": len(vn8_elems), "pairs": vn8_pairs, "distinct_factor_multisets": len(vn8_distinct)}
-    )
+            vn8_max_k = max(vn8_max_k, len(hs))
+            if hs:
+                vn8_max_h = max(vn8_max_h, max(hs))
+                vn8_max_sum = max(vn8_max_sum, sum(hi - 1 for hi in hs))
+    vn8_summary = {
+        "n": 8,
+        "size": len(vn8_elems),
+        "pairs": vn8_pairs,
+        "distinct_factor_multisets": len(vn8_distinct),
+        "max_k": vn8_max_k,
+        "max_h": vn8_max_h,
+        "max_sum_h_minus_1": vn8_max_sum,
+    }
 
     # Record sample non-trivial factorizations for table parity
     examples = [
@@ -580,14 +637,15 @@ def verify_all():
             if fn.endswith(".py") and fn != "hp_check.py":
                 c = check_ast_zero_float(os.path.join(d, fn))
                 ast_audit[f"{sub}/{fn}"] = list(c)
-                assert c == (0, 0, 0), f"AST zero-float violated in {sub}/{fn}: {c}"
+                assert c == (0, 0, 0, 0, 0), f"AST zero-float violated in {sub}/{fn}: {c}"
 
     out = {
         "ast_audit_self": list(ast_counts),
         "ast_audit": ast_audit,
+        "all_reduced_subwords_checked": all_subword_counts,
         "parabolic_cut_checks": cut_checks,
         "interval_vns_stats": interval_vns_stats,
-        "interval_vn_n8": interval_vn_stats[-1],
+        "interval_vn_n8": vn8_summary,
         "r_ord_pairs_checked_n_le_6": all_pair_rord_checked,
         "lemma_stats": lemma_stats,
         "examples": example_rows,

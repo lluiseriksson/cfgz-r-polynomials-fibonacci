@@ -35,49 +35,59 @@ $v_n = 34\cdots n\,12 \in S_n$ for $n \ge 3$ with reduced expression
 $\Omega_n = s_2 s_1 s_3 s_2 \cdots s_{n-1} s_{n-2}$, and let $\widetilde{R}_{u,v}(q)$ denote
 the Kazhdan-Lusztig $\widetilde{R}$-polynomial. In 2013, Chen, Fan, Guo, and Zhong
 (arXiv:1312.2170) proved a single $q$-Fibonacci formula for $\widetilde{R}_{\sigma, v_n}(q)$
-and conjectured that for all $n \ge 2$ and all $e \le \sigma_1 \le \sigma_2 \le \Omega_n$,
+and conjectured that for all $n \ge 2$ and all $e \le \sigma_1 \le \sigma_2 \le v_n$,
 $\widetilde{R}_{\sigma_1,\sigma_2}(q) = q^{g(\sigma_1,\sigma_2)} \prod_{i=1}^k
-F_{h_i(\sigma_1,\sigma_2)}(q^{-2})$ for integers $k, g, h_i$, where
-$F_0(t)=F_1(t)=1$ and $F_m(t)=F_{m-1}(t)+tF_{m-2}(t)$.
+F_{h_i(\sigma_1,\sigma_2)}(q^{-2})$ for integers $k \ge 0$, $g \in \mathbb{Z}$, and
+$h_i \ge 0$, where $F_0(t)=F_1(t)=1$ and $F_m(t)=F_{m-1}(t)+tF_{m-2}(t)$.
 
-We prove this conjecture unconditionally for all $n \ge 2$ and in fact establish a strictly
-stronger theorem covering the larger Bruhat interval $[e, v_n^*]$, where
-$v_n^* = v_n s_{n-1} = 34\cdots n\,21$ (with $v_2^* = s_1$). Our entirely self-contained
-analytical proof rests on three ingredients: (1) a general parabolic-cut multiplicativity
+We prove this conjecture unconditionally for all $n \ge 2$ on the fixed-rank strictly
+larger Bruhat interval $[e, v_n^*]$, where $v_n^* = v_n s_{n-1} = 34\cdots n\,21$ for
+$n \ge 3$ and $v_2^* = s_1$. (Note that $v_n^* \le v_{n+1}$ under the standard embedding,
+so the all-ranks existence assertion for $[e, v_n^*]$ follows from the all-ranks
+conjecture on $[e, v_n]$; the genuine strengthenings here are the fixed-rank extension,
+the explicit algorithm, and the sharp quantitative bounds.) Using only standard elementary
+Coxeter-theoretic properties and independently of the previously established formula of
+Chen, Fan, Guo, and Zhong, our proof combines: (1) a parabolic-cut multiplicativity
 theorem in $S_n$ showing that whenever $W_1 = \langle s_1,\dots,s_{a-1}\rangle$ and
-$W_2 = \langle s_a,\dots,s_{n-1}\rangle$ meet at the single bridge index $a$, the Bruhat
-interval $[e, v_1 v_2]$ factors as $[e, v_1] \times [e, v_2]$ and
+$W_2 = \langle s_a,\dots,s_{n-1}\rangle$ meet at the cut index $a$, the Bruhat interval
+$[e, v_1 v_2]$ is isomorphic to $[e, v_1] \times [e, v_2]$ and
 $\widetilde{R}_{u_1 u_2, v_1 v_2}(q) = \widetilde{R}_{u_1, v_1}(q)\widetilde{R}_{u_2, v_2}(q)$;
-(2) a self-contained proof of the exact single-$q$-Fibonacci formulas on $[e, v_n]$ and
-$[e, v_n^*]$ via the canonical rightmost-greedy subword of $\Omega_n$; and
-(3) a subword dichotomy showing that every $v < v_n^*$ distinct from $v_n$ splits via a
-parabolic cut into strictly smaller intervals $[e, v_k^*]$ and $[e, v_{n-k+1}^*]$.
+(2) exact single-$q$-Fibonacci formulas on $[e, v_n]$ and $[e, v_n^*]$ via the canonical
+rightmost-greedy subword of $\Omega_n$; and (3) a subword dichotomy showing that for every
+$v \in [e, v_n^*] \setminus \{v_n, v_n^*\}$, the rightmost-greedy subword of $\Omega_n^*$
+splits via a parabolic cut into strictly smaller intervals $[e, v_a^*]$ and
+$[e, v_{n-a+1}^*]$.
 As consequences, we determine $g(\sigma_1,\sigma_2) = \ell(\sigma_2) - \ell(\sigma_1)$,
-give an explicit recursive algorithm for the factor multiset $\{h_1,\dots,h_k\}$ with
-$k \le \lfloor (n-1)/2\rfloor$, $h_i \le n-1$, and $\sum_{i=1}^k (h_i-1) \le n-2$,
-derive the corresponding product formula for the ordinary Kazhdan-Lusztig $R$-polynomials
-$R_{\sigma_1,\sigma_2}(q)$, and show that $t \mapsto q^{-g}\widetilde{R}_{\sigma_1,\sigma_2}(q)$
-(with $t = q^{-2}$) is real-rooted with all zeros in $(-\infty, -1/4)$.
+give an explicit $O(n^2)$ recursive algorithm for the factor multiset $\{h_1,\dots,h_k\}$
+with $h_i \ge 2$ ($1 \le i \le k$) satisfying $\sum_{i=1}^k h_i \le n - 1$ (hence
+$k \le \lfloor (n-1)/2\rfloor$, $h_i \le n-1$ for $1 \le i \le k$, and
+$\sum_{i=1}^k (h_i-1) \le n-2$), derive the corresponding product formula for ordinary
+Kazhdan-Lusztig $R$-polynomials $R_{\sigma_1,\sigma_2}(q)$, and prove that
+$t \mapsto q^{-g}\widetilde{R}_{\sigma_1,\sigma_2}(q)$ (with $t = q^{-2}$) is real-rooted
+with all zeros strictly in $(-\infty, -1/4)$.
 
-Independent exact integer computations (zero floating-point operations, AST audited)
-verify the theorems on all $34{,}426$ pairs in $[e, v_n^*]$ for $2 \le n \le 7$,
-all $149{,}021$ pairs in $[e, v_8]$, and $9{,}399$ parabolic-cut instances; a separate
-50-digit \texttt{mpmath} script provides a high-precision numerical cross-check of the
-Chebyshev root formula (it does not establish exactness). A pure-\texttt{Init} Lean~4.36.0
-formalization kernel-checks $42$ declarations covering the all-$m$ $q$-Fibonacci polynomial
-theory, the all-$W$ abstract parabolic-cut multiplicativity theorem, the arithmetic bound
-lemmas, and representative symmetric-group witnesses up to $n = 7$ (all within the standard
-axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).
+Independent exact integer computations (arbitrary-precision integers; supplementary AST
+audit excluding float literals, explicit float calls, banned numeric imports, true
+division, and negative exponents) verify Theorem~\ref{thm:main} and
+Algorithm~\ref{alg:factors} on all $34{,}426$ pairs in $[e, v_n^*]$ for $2 \le n \le 7$
+and all $149{,}021$ pairs in $[e, v_8]$, together with separate domain checks of the
+auxiliary statements. A separate 50-digit \texttt{mpmath} script provides a high-precision
+numerical cross-check of the Chebyshev root formula (it does not establish exactness).
+A pure-\texttt{Init} Lean~4.36.0 formalization kernel-checks $42$ declarations covering
+the all-$m$ $q$-Fibonacci polynomial theory, an abstract parabolic-cut multiplicativity
+theorem, arithmetic bound lemmas, and representative symmetric-group witnesses up to
+$n = 7$ (all within the standard axioms
+$\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).
 \end{abstract}
 
 \section{Introduction}
 
 Let $S_n$ denote the symmetric group on $\{1, 2, \dots, n\}$, generated by the adjacent
-transpositions $s_i = (i, i+1)$ for $1 \le i \le n - 1$. We use the right-action
-composition convention $(xy)(i) = x(y(i))$, so that right multiplication by $s_i$ swaps
-the entries in positions $i$ and $i + 1$ of one-line notation, while left multiplication
-by $s_i$ swaps the values $i$ and $i + 1$. Let $\ell(w)$ be the Coxeter length (number
-of inversions) of $w \in S_n$, and let $\le$ denote the (strong) Bruhat order on $S_n$.
+transpositions $s_i = (i, i+1)$ for $1 \le i \le n - 1$. We compose permutations as
+functions by $(xy)(i) = x(y(i))$; thus right multiplication by $s_i$ exchanges the entries
+in positions $i$ and $i + 1$ of one-line notation, while left multiplication by $s_i$
+exchanges the values $i$ and $i + 1$. Let $\ell(w)$ be the Coxeter length (number of
+inversions) of $w \in S_n$, and let $\le$ denote the (strong) Bruhat order on $S_n$.
 
 For any $u, v \in S_n$, the ordinary Kazhdan-Lusztig $R$-polynomial $R_{u,v}(q) \in \mathbb{Z}[q]$
 and the $\Rtil$-polynomial $\Rtil_{u,v}(q) \in \mathbb{Z}[q]$ are uniquely characterized
@@ -104,9 +114,10 @@ The two families are related by the identity
 R_{u,v}(q) = q^{(\ell(v) - \ell(u))/2}\,\Rtil_{u,v}\bigl(q^{1/2} - q^{-1/2}\bigr).
 \end{equation}
 
-Define the $q$-Fibonacci polynomials $F_m(t) \in \mathbb{Z}[t]$ by $F_0(t) = F_1(t) = 1$
-and $F_m(t) = F_{m-1}(t) + t F_{m-2}(t)$ for all $m \ge 2$. Note that $\deg F_m(t) = \lfloor m/2 \rfloor$
-and $F_m(0) = 1$. The first few terms are
+Define the $q$-Fibonacci polynomials $F_m(t) \in \mathbb{Z}[t]$ for $m \in \mathbb{Z}_{\ge 0}$
+by $F_0(t) = F_1(t) = 1$ and $F_m(t) = F_{m-1}(t) + t F_{m-2}(t)$ for all $m \ge 2$. Note
+that $\deg F_m(t) = \lfloor m/2 \rfloor$ and $F_m(0) = 1$; in particular, factors with
+$m \in \{0, 1\}$ equal $1$ and may be omitted from any product. The first few terms are
 \[
 F_2(t) = 1 + t, \qquad F_3(t) = 1 + 2t, \qquad F_4(t) = 1 + 3t + t^2, \qquad F_5(t) = 1 + 4t + 3t^2.
 \]
@@ -116,58 +127,68 @@ reduced expression
 \[
 \Om_n = (s_2 s_1)(s_3 s_2)\cdots(s_{n-1} s_{n-2})
 \]
-of length $2n - 4$ (we adopt the convention $\Om_2 = e$, $v_2 = 12$). For any reduced
-subword $\omega = s_{i_1} s_{i_2} \cdots s_{i_r}$ of $\Om_n$, Chen, Fan, Guo, and Zhong
-\cite{CFGZ} defined $D(\omega) = \{1 \le t < r : i_t - i_{t+1} = 1\}$, $d(\omega) = |D(\omega)|$,
-and $h(\omega) = n - \ell(\omega) + d(\omega)$. Extending Pagliacci's formula
-$\Rtil_{e, v_n}(q) = q^{2n - 4} F_{n - 2}(q^{-2})$ \cite{Pagliacci}, they proved
-$\Rtil_{\sigma, v_n}(q) = q^{2n - \ell(\sigma) - 4} F_{h(\omega) - 2}(q^{-2})$ for every
-$\sigma \le v_n$, and posed the following conjecture (verified computationally for $n \le 9$):
+of length $2n - 4$. We adopt the convention $\Om_2 = e$, $v_2 = 12 \in S_2$. For any
+reduced subword $\omega = s_{i_1} s_{i_2} \cdots s_{i_r}$ of $\Om_n$, Chen, Fan, Guo,
+and Zhong \cite{CFGZ} defined $D(\omega) = \{1 \le t < r : i_t - i_{t+1} = 1\}$,
+$d(\omega) = |D(\omega)|$, and $h(\omega) = n - \ell(\omega) + d(\omega)$. Extending
+Pagliacci's formula $\Rtil_{e, v_n}(q) = q^{2n - 4} F_{n - 2}(q^{-2})$ \cite{Pagliacci},
+they proved $\Rtil_{\sigma, v_n}(q) = q^{2n - \ell(\sigma) - 4} F_{h(\omega) - 2}(q^{-2})$
+for every $\sigma \le v_n$, and posed the following conjecture (abusing notation in
+\cite{CFGZ} by writing $\Om_n$ for the permutation $v_n$; verified there for $n \le 9$):
 
 \medskip
 \noindent\textbf{Conjecture (Chen, Fan, Guo, and Zhong \cite{CFGZ}).}
-\emph{For every $n \ge 2$ and all permutations $e \le \sigma_1 \le \sigma_2 \le \Om_n$,
+\emph{For every $n \ge 2$ and all permutations $e \le \sigma_1 \le \sigma_2 \le v_n$,
 \[
 \Rtil_{\sigma_1, \sigma_2}(q) = q^{g(\sigma_1, \sigma_2)} \prod_{i=1}^{k} F_{h_i(\sigma_1, \sigma_2)}(q^{-2}),
 \]
-where $k \ge 0$, $g(\sigma_1, \sigma_2)$, and $h_i(\sigma_1, \sigma_2)$ are integers
-depending on $\sigma_1$ and $\sigma_2$.}
+where $k \in \mathbb{Z}_{\ge 0}$, $g(\sigma_1, \sigma_2) \in \mathbb{Z}$, and
+$h_i(\sigma_1, \sigma_2) \in \mathbb{Z}_{\ge 0}$ are integers depending on $\sigma_1$ and $\sigma_2$.}
 \medskip
 
-In this paper we resolve this conjecture affirmatively and unconditionally for all $n \ge 2$,
-in a strictly stronger form. Define $v_2^* = s_1 = 21 \in S_2$ ($\Om_2^* = s_1$) and, for
-$n \ge 3$,
+In this paper we resolve this conjecture affirmatively and unconditionally for all $n \ge 2$.
+Define $v_2^* = s_1 = 21 \in S_2$ ($\Om_2^* = s_1$) and, for $n \ge 3$,
 \[
 v_n^* = v_n s_{n-1} = 34\cdots n\,21 \in S_n, \qquad
 \Om_n^* = \Om_n s_{n-1} = (s_2 s_1)(s_3 s_2)\cdots(s_{n-1} s_{n-2})\,s_{n-1}.
 \]
 Because $v_n(n-1) = 1 < 2 = v_n(n)$, we have $\ell(v_n^*) = 2n - 3$, so $\Om_n^*$ is a
-reduced expression of $v_n^*$, and $[e, v_n] \subsetneq [e, v_n^*]$.
+reduced expression of $v_n^*$, and $[e, v_n] \subsetneq [e, v_n^*]$ at each fixed rank
+$n \ge 2$. (Under the standard inclusion $S_n \hookrightarrow S_{n+1}$, deleting $s_n$ from
+$\Om_{n+1} = \Om_n s_n s_{n-1}$ yields $\Om_n^*$, so $v_n^* \le v_{n+1}$; thus the
+unbounded all-ranks existence conjecture already implies the existence statement on
+$[e, v_n^*]$ for all $n$, while our fixed-rank proof handles $[e, v_n^*]$ directly and
+gives an explicit algorithm and quantitative bounds.)
 
 \subsection*{Summary of Main Results}
-All mathematical theorems in Sections~\ref{sec:cut} through~\ref{sec:corollaries} are proved
-analytically and unconditionally for all $n \ge 2$:
+All analytical results are proved for their stated parameter ranges using only standard
+elementary Coxeter-theoretic properties (Tableau Criterion, Deletion Property, Subword
+Property, and Bruhat Lifting Property) and independently of the Fibonacci formula proved
+in \cite{CFGZ}. The main theorem (Theorem~\ref{thm:main}) holds for every $n \ge 2$:
 \begin{enumerate}[leftmargin=1.8em]
 \item \textbf{Theorem~\ref{thm:cut} (Parabolic-Cut Multiplicativity):} For any $n \ge 2$
 and $1 \le a \le n$, let $W_1 = \langle s_1,\dots,s_{a-1}\rangle$ and
 $W_2 = \langle s_a,\dots,s_{n-1}\rangle$. Then $\ell(x_1 x_2) = \ell(x_1) + \ell(x_2)$
-for all $(x_1, x_2) \in W_1 \times W_2$, the Bruhat interval $[e, v_1 v_2]$ is canonically
-isomorphic to $[e, v_1] \times [e, v_2]$, and
+for all $(x_1, x_2) \in W_1 \times W_2$, the Bruhat interval $[e, v_1 v_2]$ is isomorphic
+as a poset to $[e, v_1] \times [e, v_2]$, and
 $\Rtil_{u_1 u_2, v_1 v_2}(q) = \Rtil_{u_1, v_1}(q)\Rtil_{u_2, v_2}(q)$ whenever
 $u_1 \le v_1$ and $u_2 \le v_2$.
 \item \textbf{Theorems~\ref{thm:vn} and~\ref{thm:vnstar} (Closed Formulas on $[e, v_n]$ and $[e, v_n^*]$):}
-We give a completely self-contained proof of the single-$q$-Fibonacci formula for
-$\Rtil_{u, v_n}(q)$ using the canonical rightmost-greedy subword of $\Om_n$, and extend
-it to an exact single-$q$-Fibonacci formula for $\Rtil_{u, v_n^*}(q)$ for every $u \le v_n^*$.
+We give a proof of the single-$q$-Fibonacci formula for $\Rtil_{u, v_n}(q)$ ($n \ge 3$)
+using the canonical rightmost-greedy subword of $\Om_n$, independent of \cite{CFGZ},
+and establish an exact single-$q$-Fibonacci formula for $\Rtil_{u, v_n^*}(q)$ for all
+$n \ge 2$ and every $u \le v_n^*$.
 \item \textbf{Theorem~\ref{thm:main} (Resolution of the CFGZ Conjecture on $[e, v_n^*]$):}
 For all $n \ge 2$ and all $e \le \sigma_1 \le \sigma_2 \le v_n^*$, we have
 $\Rtil_{\sigma_1, \sigma_2}(q) = q^{\ell(\sigma_2) - \ell(\sigma_1)} \prod_{i=1}^k F_{h_i}(q^{-2})$
-with explicit integers $h_i \ge 2$ produced by Algorithm~\ref{alg:factors}, satisfying
-$k \le \lfloor (n-1)/2\rfloor$, $\max_i h_i \le n - 1$, and $\sum_{i=1}^k (h_i - 1) \le n - 2$.
+with explicit integers $h_i \ge 2$ ($1 \le i \le k$) produced by the $O(n^2)$
+Algorithm~\ref{alg:factors}, satisfying $\sum_{i=1}^k h_i \le n - 1$ and hence
+$k \le \lfloor (n-1)/2\rfloor$, $h_i \le n - 1$ ($1 \le i \le k$), and
+$\sum_{i=1}^k (h_i - 1) \le n - 2$.
 \item \textbf{Corollaries~\ref{cor:rord} and~\ref{cor:cheb}:} We deduce the exact
 factorization of ordinary Kazhdan-Lusztig $R$-polynomials $R_{\sigma_1,\sigma_2}(q)$
 and prove that $t \mapsto q^{-(\ell(\sigma_2)-\ell(\sigma_1))}\Rtil_{\sigma_1,\sigma_2}(q)$
-(with $t = q^{-2}$) is real-rooted with all zeros in $(-\infty, -1/4)$.
+(with $t = q^{-2}$) is real-rooted with all zeros strictly in $(-\infty, -1/4)$.
 \end{enumerate}
 
 The separation between our analytical proofs, exact finite integer computations,
@@ -183,11 +204,17 @@ and satisfies $\iota_k(w)(k + j) = k + w(j)$ for $1 \le j \le m$. Because $\iota
 isomorphism onto the standard parabolic subgroup $\langle s_{k+1}, \dots, s_{k+m-1}\rangle$,
 it preserves Coxeter length, descents, Bruhat order, and both $\Rtil$- and $R$-polynomials.
 
+We recall a standard consequence of the Coxeter Deletion Property
+\cite[Theorem~1.4.3 and Theorem~2.2.2]{BB}: every expression in the simple reflections
+contains a reduced subexpression evaluating to the same permutation; consequently, every
+(possibly nonreduced) subword of a reduced expression for $v \in S_n$ evaluates to an
+element $\le v$ in Bruhat order.
+
 \begin{lemma}[Tableau Criterion \cite{BB}]\label{lem:tableau}
-For $u, v \in S_n$, let $u^{(k)} = (u^{(k)}_1 < \dots < u^{(k)}_k)$ be the elements of
-$\{u(1), \dots, u(k)\}$ sorted in increasing order, and similarly for $v^{(k)}$. Then
-$u \le v$ in Bruhat order if and only if $u^{(k)}_j \le v^{(k)}_j$ for all
-$1 \le j \le k \le n - 1$.
+For $u, v \in S_n$, let $u^{(r)} = (u^{(r)}_1 < \dots < u^{(r)}_r)$ be the elements of
+$\{u(1), \dots, u(r)\}$ sorted in increasing order, and similarly for $v^{(r)}$. Then
+$u \le v$ in Bruhat order if and only if $u^{(r)}_j \le v^{(r)}_j$ for all
+$1 \le j \le r \le n - 1$.
 \end{lemma}
 
 \begin{lemma}[Rightmost-Greedy Subword Lemma]\label{lem:greedy}
@@ -214,9 +241,9 @@ induction hypothesis to $(x', s_{i_1}\cdots s_{i_{r-1}})$ completes the proof.
 
 For any $m \ge 3$ and any subword $\omega$ of
 $\Om_m = (s_2 s_1)(s_3 s_2)\cdots(s_{m-1} s_{m-2})$, write its indicator bits in pairs
-$(a_k, b_k) \in \{0, 1\}^2$ for $k = 2, \dots, m - 1$, where $a_k = 1$ selects the first
-letter $s_k$ of block $k$ and $b_k = 1$ selects the second letter $s_{k-1}$ of block $k$.
-Set $A(\omega) = \{k : a_k = 1\}$ and $B(\omega) = \{k : b_k = 1\}$.
+$(a_j, b_j) \in \{0, 1\}^2$ for $j = 2, \dots, m - 1$, where $a_j = 1$ selects the first
+letter $s_j$ of block $j$ and $b_j = 1$ selects the second letter $s_{j-1}$ of block $j$.
+Set $A(\omega) = \{j : a_j = 1\}$ and $B(\omega) = \{j : b_j = 1\}$.
 
 \begin{lemma}[Block Formula for $h_m$]\label{lem:hblock}
 For every $m \ge 3$ and every reduced subword $\omega$ of $\Om_m$,
@@ -227,11 +254,11 @@ h_m(\omega) := m - \ell(\omega) + d(\omega) = m - |A(\omega) \cup B(\omega)| \ge
 
 \begin{proof}
 Write $\omega = s_{i_1} s_{i_2} \cdots s_{i_r}$, where $r = \ell(\omega) = |A(\omega)| + |B(\omega)|$.
-Consider any two consecutive letters $s_{i_t}, s_{i_{t+1}}$ belonging to blocks $k$ and $k'$,
-respectively, with $2 \le k \le k' \le m - 1$. If $k < k'$, then $i_t \le k$ and
-$i_{t+1} \ge k' - 1 \ge k$, so $i_t - i_{t+1} \le 0 < 1$. Thus no descent occurs between
-distinct blocks. If $k = k'$, then $(i_t, i_{t+1}) = (k, k - 1)$, which gives $i_t - i_{t+1} = 1$
-and occurs precisely when $a_k = b_k = 1$, i.e., $k \in A(\omega) \cap B(\omega)$.
+Consider any two consecutive letters $s_{i_t}, s_{i_{t+1}}$ belonging to blocks $j$ and $j'$,
+respectively, with $2 \le j \le j' \le m - 1$. If $j < j'$, then $i_t \le j$ and
+$i_{t+1} \ge j' - 1 \ge j$, so $i_t - i_{t+1} \le 0 < 1$. Thus no descent occurs between
+distinct blocks. If $j = j'$, then $(i_t, i_{t+1}) = (j, j - 1)$, which gives $i_t - i_{t+1} = 1$
+and occurs precisely when $a_j = b_j = 1$, i.e., $j \in A(\omega) \cap B(\omega)$.
 Therefore $d(\omega) = |A(\omega) \cap B(\omega)|$, and inclusion-exclusion gives
 \[
 h_m(\omega) = m - \bigl(|A(\omega)| + |B(\omega)|\bigr) + |A(\omega) \cap B(\omega)|
@@ -247,22 +274,25 @@ Lemma~\ref{lem:hblock}.
 
 \begin{lemma}[Boundary Value $1$ at Position $m - 1$]\label{lem:boundary1}
 Let $m \ge 3$ and $u \in [e, v_m]$. If $u(m - 1) = 1$, then in $\omega_{\mathrm{R}}(u; \Om_m)$
-we have $b_k = 1$ for all $k \in \{2, \dots, m - 1\}$, and consequently $h_m(u) = 2$.
+we have $b_j = 1$ for all $j \in \{2, \dots, m - 1\}$, and consequently $h_m(u) = 2$.
 \end{lemma}
 
 \begin{proof}
-In the backward scan of $\Om_m$ on $u$, for $k = m - 1, m - 2, \dots, 2$, let $p_k$ be
-the permutation immediately before testing $b_k$ (which is $s_{k-1}$, acting on positions
-$k - 1$ and $k$), and let $q_k$ be the permutation immediately after testing $b_k$ (before
-testing $a_k = s_k$, which acts on positions $k$ and $k + 1$). Thus $p_{m-1} = u$.
-We show by downward induction on $k$ that $p_k(k) = 1$ and $b_k = 1$. The base case
-$p_{m-1}(m - 1) = u(m - 1) = 1$ holds by hypothesis. Given $p_k(k) = 1$, since $1$ is the
-minimum element of $\{1, \dots, m\}$, we have $p_k(k - 1) \ge 2 > 1 = p_k(k)$. Thus
-$p_k s_{k-1} < p_k$, so the scan takes $b_k = 1$ and swaps positions $k - 1$ and $k$,
-yielding $q_k(k - 1) = 1$. Since $a_k = s_k$ acts only on positions $k$ and $k + 1$, it
-fixes position $k - 1$, giving $p_{k-1}(k - 1) = q_k(k - 1) = 1$. Hence
-$B(\omega_{\mathrm{R}}(u; \Om_m)) = \{2, \dots, m - 1\}$, and Lemma~\ref{lem:hblock} gives
-$h_m(u) = m - (m - 2) = 2$.
+In the backward scan of $\Om_m$ on $u$, for $j = m - 1, m - 2, \dots, 2$, let $p_j$ be
+the permutation immediately before testing the second letter $s_{j-1}$ of block $j$
+(which acts on positions $j - 1$ and $j$), and let $q_j$ be the permutation immediately
+after that test (before testing the first letter $s_j$ of block $j$, which acts on
+positions $j$ and $j + 1$). Thus $p_{m-1} = u$.
+We show by downward induction on $j \in \{2, \dots, m - 1\}$ that $p_j(j) = 1$ and
+$b_j = 1$. The base case $p_{m-1}(m - 1) = u(m - 1) = 1$ holds by hypothesis. Given
+$p_j(j) = 1$, since $1$ is the minimum element of $\{1, \dots, m\}$, we have
+$p_j(j - 1) \ge 2 > 1 = p_j(j)$. Thus $p_j s_{j-1} < p_j$, so the scan selects the
+second letter of block $j$ ($b_j = 1$) and swaps positions $j - 1$ and $j$, yielding
+$q_j(j - 1) = 1$. For $j > 2$, the subsequent optional multiplication by $s_j$ acts only
+on positions $j$ and $j + 1$ and therefore fixes position $j - 1$, giving
+$p_{j-1}(j - 1) = q_j(j - 1) = 1$; at $j = 2$, the conclusion $b_2 = 1$ completes the
+induction. Hence $B(\omega_{\mathrm{R}}(u; \Om_m)) = \{2, \dots, m - 1\}$, and
+Lemma~\ref{lem:hblock} gives $h_m(u) = m - (m - 2) = 2$.
 \end{proof}
 
 \begin{lemma}[Rightmost-Descent Shift of $h_m$]\label{lem:hshift}
@@ -332,9 +362,9 @@ Then $u s_{m-1} \le v_m$ if and only if $u(m - 1) \neq 1$.
 
 \begin{proof}
 For $v_m = 34\cdots m\,12$, the sorted prefix of length $m - 1$ is
-$v_m^{(m-1)} = (1, 3, 4, \dots, m)$, while for $1 \le k \le m - 2$ the sorted prefix is
-$v_m^{(k)} = (3, 4, \dots, k + 2)$. Comparing $u s_{m-1}$ with $u$: for all
-$1 \le k \le m - 2$, the prefix set $\{u(1), \dots, u(k)\}$ is unchanged. For $k = m - 1$,
+$v_m^{(m-1)} = (1, 3, 4, \dots, m)$, while for $1 \le r \le m - 2$ the sorted prefix is
+$v_m^{(r)} = (3, 4, \dots, r + 2)$. Comparing $u s_{m-1}$ with $u$: for all
+$1 \le r \le m - 2$, the prefix set $\{u(1), \dots, u(r)\}$ is unchanged. For $r = m - 1$,
 the prefix set of $u s_{m-1}$ is $\{1, \dots, m\} \setminus \{u(m - 1)\}$.
 \begin{itemize}[leftmargin=1.8em]
 \item If $u(m - 1) = 1$, then $(u s_{m-1})^{(m-1)} = (2, 3, \dots, m)$, whose first entry
@@ -349,16 +379,19 @@ $u s_{m-1} \le v_m$ by Lemma~\ref{lem:tableau}. \qedhere
 
 \section{The Parabolic-Cut Multiplicativity Theorem}\label{sec:cut}
 
-We now prove our general structural tool in $S_n$. Notice that the two standard parabolic
-subgroups $W_1 = \langle s_1, \dots, s_{a-1}\rangle$ and $W_2 = \langle s_a, \dots, s_{n-1}\rangle$
-do not commute (their Coxeter diagrams share the single edge connecting $s_{a-1}$ and $s_a$); nevertheless,
-their product $W_1 W_2$ enjoys exact length additivity and exact $\Rtil$-multiplicativity.
+We now prove our general structural tool in $S_n$. For $1 < a < n$, the generating sets
+$J_1 = \{s_1, \dots, s_{a-1}\}$ and $J_2 = \{s_a, \dots, s_{n-1}\}$ are disjoint and are
+joined in the ambient Coxeter diagram of $S_n$ by the edge connecting $s_{a-1}$ and $s_a$,
+so $W_1 = \langle J_1 \rangle$ and $W_2 = \langle J_2 \rangle$ do not commute elementwise
+(while at $a = 1$ or $a = n$, one subgroup is trivial). Nevertheless, their product
+$W_1 W_2$ enjoys exact length additivity and exact $\Rtil$-multiplicativity.
 
 \begin{theorem}[Parabolic-Cut Multiplicativity]\label{thm:cut}
-Fix $n \ge 2$ and $1 \le a \le n$. Let
+Fix $n \ge 2$ and $1 \le a \le n$. Let $J_1 = \{s_1, \dots, s_{a-1}\}$,
+$J_2 = \{s_a, \dots, s_{n-1}\}$, and let
 \[
-W_1 = \langle s_1, \dots, s_{a-1}\rangle \cong S_a, \qquad
-W_2 = \langle s_a, \dots, s_{n-1}\rangle \cong S_{n - a + 1}
+W_1 = \langle J_1 \rangle \cong S_a, \qquad
+W_2 = \langle J_2 \rangle \cong S_{n - a + 1}
 \]
 be the standard parabolic subgroups of $S_n$ fixing $\{a + 1, \dots, n\}$ and
 $\{1, \dots, a - 1\}$ pointwise, respectively. Then:
@@ -370,6 +403,9 @@ $x_1 \in W_1$ and $x_2 \in W_2$.
 \item \emph{Product Bruhat lower intervals:} For all $v_1 \in W_1$, $v_2 \in W_2$, and
 $u \in S_n$, we have $u \le v_1 v_2$ if and only if $u$ admits a (necessarily unique)
 factorization $u = u_1 u_2$ with $u_1 \in W_1$, $u_2 \in W_2$, $u_1 \le v_1$, and $u_2 \le v_2$.
+In particular, for $x_1, y_1 \in W_1$ and $x_2, y_2 \in W_2$, we have
+$x_1 x_2 \le y_1 y_2 \iff x_1 \le y_1 \text{ and } x_2 \le y_2$, so $[e, v_1 v_2]$ is
+isomorphic as a poset to $[e, v_1] \times [e, v_2]$.
 \item \emph{Multiplicativity of $\Rtil$:} For all $v_1 \in W_1$, $v_2 \in W_2$,
 $u_1 \le v_1$, and $u_2 \le v_2$,
 \[
@@ -407,14 +443,16 @@ $x_2(p) > a = x_2(r)$ (both are inversions). Thus the number of such inversions 
 \end{enumerate}
 Summing (i), (ii), and (iii) yields $\ell(x_1 x_2) = \ell(x_1) + \ell(x_2)$.
 
-(c) Choose reduced expressions $\mathbf{w}_1$ of $v_1$ in $S_1 = \{s_1, \dots, s_{a-1}\}$
-and $\mathbf{w}_2$ of $v_2$ in $S_2 = \{s_a, \dots, s_{n-1}\}$. By (b), the concatenation
-$\mathbf{w}_1 \mathbf{w}_2$ is a reduced expression of $v_1 v_2$. By the Subword Property
-of Bruhat order \cite[Theorem~2.2.2]{BB}, $u \le v_1 v_2$ if and only if $u$ is represented
-by some subword of $\mathbf{w}_1 \mathbf{w}_2$. Every subword of $\mathbf{w}_1 \mathbf{w}_2$
-is a concatenation of a subword of $\mathbf{w}_1$ (representing some $u_1 \in W_1$ with
-$u_1 \le v_1$) and a subword of $\mathbf{w}_2$ (representing some $u_2 \in W_2$ with
-$u_2 \le v_2$), and conversely. Uniqueness follows from (a).
+(c) Choose reduced expressions $\mathbf{w}_1$ of $v_1$ in $J_1$ and $\mathbf{w}_2$ of
+$v_2$ in $J_2$. By (b), the concatenation $\mathbf{w}_1 \mathbf{w}_2$ is a reduced
+expression of $v_1 v_2$. By the Subword Property \cite[Theorem~2.2.2]{BB} and the Deletion
+Property observation in Section~\ref{sec:prelim}, $u \le v_1 v_2$ if and only if $u$ is
+represented by some (possibly nonreduced) subword of $\mathbf{w}_1 \mathbf{w}_2$. Every
+subword of $\mathbf{w}_1 \mathbf{w}_2$ is a concatenation of a subword of $\mathbf{w}_1$
+(representing some $u_1 \in W_1$ with $u_1 \le v_1$) and a subword of $\mathbf{w}_2$
+(representing some $u_2 \in W_2$ with $u_2 \le v_2$), and conversely. Uniqueness follows
+from (a), and applying the same equivalence to arbitrary pairs yields the poset
+isomorphism $[e, v_1 v_2] \cong [e, v_1] \times [e, v_2]$.
 
 (d) Fix $v_1 \in W_1$ and $u_1 \le v_1$. We prove
 $\Rtil_{u_1 u_2, v_1 v_2}(q) = \Rtil_{u_1, v_1}(q)\Rtil_{u_2, v_2}(q)$ for all $v_2, u_2 \in W_2$
@@ -423,7 +461,7 @@ we have $u_1 u_2 \not\le v_1 v_2$, so both sides equal $0$. Assume now that $u_2
 \begin{itemize}[leftmargin=1.8em]
 \item If $\ell(v_2) = 0$, then $v_2 = e$, hence $u_2 = e$, and
 $\Rtil_{u_1, v_1}(q) = \Rtil_{u_1, v_1}(q) \cdot 1 = \Rtil_{u_1, v_1}(q)\Rtil_{e, e}(q)$.
-\item If $\ell(v_2) \ge 1$, pick $s \in S_2$ with $v_2 s < v_2$. Because $v_2 s, u_2 s \in W_2$,
+\item If $\ell(v_2) \ge 1$, pick $s \in J_2$ with $v_2 s < v_2$. Because $v_2 s, u_2 s \in W_2$,
 part~(b) gives $\ell(v_1(v_2 s)) = \ell(v_1) + \ell(v_2 s) = \ell(v_1 v_2) - 1$, so $s$ is
 a right descent of $v_1 v_2$, and likewise $(u_1 u_2)s < u_1 u_2 \iff u_2 s < u_2$.
 By the induction hypothesis applied to $v_2 s$ (and both $u_2 s$ and $u_2$, noting that
@@ -447,14 +485,32 @@ the defining recurrence~\eqref{eq:rtilde-rec} gives:
 \end{itemize}
 \end{proof}
 
-Note that the abstract induction in the proof of Theorem~\ref{thm:cut}(d) is formalized
-in full generality in Lean~4 as \texttt{CFGZ.rTilde\_parabolic\_cut}.
+In Lean~4, the abstract induction underlying Theorem~\ref{thm:cut}(d) is formalized as
+\texttt{CFGZ.rTilde\_parabolic\_cut}: given types $W_1, W_2, W, S_2$ bundled in a structure
+\texttt{ParabolicCutSystem} whose assumed fields are multiplication \texttt{mul}, right
+actions \texttt{actR}/\texttt{actR\textsubscript{2}}, length \texttt{len\textsubscript{2}},
+order relations \texttt{leq\textsubscript{1}}/\texttt{leq\textsubscript{2}}/\texttt{leq},
+descent predicates \texttt{desc\textsubscript{2}}/\texttt{desc}, polynomial maps
+\texttt{rTilde\textsubscript{1}}/\texttt{rTilde\textsubscript{2}}/\texttt{rTilde},
+compatibility axioms (\texttt{mul\_actR}, \texttt{desc\_iff}, \texttt{leq\_iff}),
+base-case and descent-existence axioms (\texttt{one\_of\_len\_zero}, \texttt{has\_desc\textsubscript{2}}),
+and the $\Rtil$-recurrence and vanishing axioms, the theorem proves
+\[
+\operatorname{evalPoly}(\texttt{C.rTilde}\,(\texttt{C.mul}\,u_1\,u_2)\,(\texttt{C.mul}\,v_1\,v_2),\,q)
+= \operatorname{evalPoly}(\texttt{C.rTilde}_1\,u_1\,v_1,\,q) \cdot
+  \operatorname{evalPoly}(\texttt{C.rTilde}_2\,u_2\,v_2,\,q)
+\]
+for all $u_1, v_1 \in W_1$ with $\texttt{C.leq}_1\,u_1\,v_1$, all $u_2, v_2 \in W_2$, and
+all $q \in \mathbb{Z}$. Parts~(a) through~(c) of Theorem~\ref{thm:cut} (establishing that
+$S_n$ instantiates \texttt{ParabolicCutSystem}) are proved analytically above and are not
+formalized as symmetric-group instances in Lean.
 
 \section{Main Results and Complete Proof}\label{sec:main}
 
-We first give a self-contained proof of the Chen-Fan-Guo-Zhong formula on $[e, v_n]$
-using our canonical statistic $h_n(u) = h_n(\omega_{\mathrm{R}}(u; \Om_n))$ (this matches
-\cite[Corollary~2.2]{CFGZ} while requiring no external lemma on invariance of $h$).
+We first prove the Chen-Fan-Guo-Zhong formula on $[e, v_n]$ directly from the defining
+recurrence~\eqref{eq:rtilde-rec} using our canonical statistic
+$h_n(u) = h_n(\omega_{\mathrm{R}}(u; \Om_n))$ (matching \cite[Corollary~2.2]{CFGZ}
+without invoking subword-independence of $h$).
 
 \begin{theorem}[{Exact Formula on $[e, v_n]$}]\label{thm:vn}
 For all $n \ge 3$ and all $u \in [e, v_n]$,
@@ -593,7 +649,7 @@ $\Rtil_{u s_{n-1}, v_n}(q) = 0$ and Theorem~\ref{thm:vn} gives
 \[
 \Rtil_{u, v_n^*}(q) = q\,\Rtil_{u, v_n}(q) = q^{2n - 3 - \ell(u)}\,F_{h_n(u) - 2}(q^{-2}),
 \]
-with $0 \le h_n(u) - 2 \le n - 2 < n - 1$ (in fact $h_n(u) = 2$ by Lemma~\ref{lem:boundary1}).
+with $h_n(u) = 2$ by Lemma~\ref{lem:boundary1}, so $h_n(u) - 2 = 0 \le n - 1$.
 \item If $u(n - 1) \ge 2$, then $z := u s_{n-1} \le v_n$ by Lemma~\ref{lem:right-s},
 with $\ell(z) = \ell(u) + 1$ and $z s_{n-1} = u < z$. By Lemma~\ref{lem:hshift},
 $h_n(u) = h_n(z) + 1 \ge 3$, so $h_n(z) = h_n(u) - 1$. Applying Theorem~\ref{thm:vn}
@@ -611,7 +667,7 @@ with $2 \le h_n(u) - 1 \le n - 1$. \qedhere
 \end{proof}
 
 \begin{lemma}[{Left-$s_1$ Closure of $[e, v_m^*]$}]\label{lem:s1-closure}
-For every $m \ge 2$, every subword of the (non-reduced) word $s_1 \Om_m^*$ represents
+For every $m \ge 2$, every subword of the (nonreduced) word $s_1 \Om_m^*$ represents
 an element of $[e, v_m^*]$.
 \end{lemma}
 
@@ -619,14 +675,15 @@ an element of $[e, v_m^*]$.
 For $m = 2$, $s_1 \Om_2^* = s_1 s_1$, whose subwords evaluate to $\{e, s_1\} = [e, v_2^*]$.
 For $m \ge 3$, $v_m^* = 34\cdots m\,21$ has value $2$ to the left of value $1$, so $s_1$
 is a left descent of $v_m^*$ (i.e., $s_1 v_m^* < v_m^*$). Any subword of $s_1 \Om_m^*$
-either omits the initial $s_1$ (hence represents some $w \le v_m^*$ by the Subword Property)
-or includes it (hence represents $s_1 w$ for some $w \le v_m^*$). In the latter case,
-if $s_1 w < w$ then $s_1 w < w \le v_m^*$; if $s_1 w > w$ then $s_1 w \le v_m^*$ by the
-left Bruhat Lifting Property \cite[Proposition~2.2.7]{BB}.
+either omits the initial $s_1$ (hence represents some $w \le v_m^*$ by the Deletion
+Property observation in Section~\ref{sec:prelim}) or includes it (hence represents
+$s_1 w$ for some $w \le v_m^*$). In the latter case, if $s_1 w < w$ then
+$s_1 w < w \le v_m^*$; if $s_1 w > w$ then $s_1 w \le v_m^*$ by the left Bruhat
+Lifting Property \cite[Proposition~2.2.7]{BB}.
 \end{proof}
 
 We now prove our main result, which unconditionally resolves the Chen-Fan-Guo-Zhong
-conjecture for all $n \ge 2$ on the strictly larger interval $[e, v_n^*]$.
+conjecture for all $n \ge 2$ on the fixed-rank larger interval $[e, v_n^*]$.
 
 \begin{theorem}[Complete Resolution of the CFGZ Conjecture]\label{thm:main}
 For every integer $n \ge 2$ and all permutations $e \le \sigma_1 \le \sigma_2 \le v_n^*$
@@ -635,85 +692,100 @@ integer $k \ge 0$ and integers $h_1, \dots, h_k \ge 2$ such that
 \[
 \Rtil_{\sigma_1, \sigma_2}(q) = q^{\ell(\sigma_2) - \ell(\sigma_1)} \prod_{i=1}^{k} F_{h_i}(q^{-2}),
 \]
-where the empty product ($k = 0$) is $1$. Moreover, these parameters satisfy the uniform bounds
+where the empty product ($k = 0$) is $1$. Moreover, these parameters satisfy
 \[
-k \le \left\lfloor \frac{n - 1}{2} \right\rfloor, \qquad
-\max_{1 \le i \le k} h_i \le n - 1, \qquad
-\sum_{i=1}^{k} (h_i - 1) \le n - 2.
+\sum_{i=1}^{k} h_i \le n - 1,
 \]
+and consequently $k \le \lfloor (n - 1)/2 \rfloor$, $h_i \le n - 1$ for all
+$1 \le i \le k$, and $\sum_{i=1}^{k} (h_i - 1) \le n - 2$.
 \end{theorem}
 
 \begin{proof}
-We proceed by strong induction on $n \ge 2$. For $n = 2$, $v_2^* = s_1$ and the three pairs
-$(e, e)$, $(s_1, s_1)$, $(e, s_1)$ give $\Rtil = 1, 1, q$ respectively, all with $k = 0$
-(using $F_1 = F_0 = 1$), satisfying $k = 0 \le 0$ and $\sum (h_i - 1) = 0 \le 0$.
+Note first that since every $h_i \ge 2$, the single bound $\sum_{i=1}^k h_i \le n - 1$
+immediately implies $2k \le \sum_{i=1}^k h_i \le n - 1$ (so $k \le \lfloor (n-1)/2\rfloor$),
+$h_i \le n - 1$ for all $1 \le i \le k$, and $\sum_{i=1}^k (h_i - 1) \le n - 1 - k \le n - 2$
+(for $k \ge 1$; for $k = 0$, $0 \le n - 2$ holds since $n \ge 2$).
+
+We prove the factorization and the bound $\sum_{i=1}^k h_i \le n - 1$ by strong induction
+on $n \ge 2$. For $n = 2$, $v_2^* = s_1$ and the three comparable pairs $(e, e)$,
+$(s_1, s_1)$, $(e, s_1)$ give $\Rtil = 1, 1, q$ respectively, all with $k = 0$ (using
+$F_1 = F_0 = 1$) and empty sum $0 \le 1$.
 
 Assume $n \ge 3$ and the theorem holds for all $2 \le n' < n$. Let
 $e \le \sigma_1 \le \sigma_2 \le v_n^*$.
 \begin{itemize}[leftmargin=1.8em]
-\item If $\sigma_2 = v_n^*$, Theorem~\ref{thm:vnstar} expresses
+\item If $\sigma_2 = v_n^*$, Theorem~\ref{thm:vnstar} yields
 $\Rtil_{\sigma_1, v_n^*}(q) = q^{\ell(v_n^*) - \ell(\sigma_1)} F_{m_n(\sigma_1)}(q^{-2})$
-with $0 \le m_n(\sigma_1) \le n - 1$. Omitting the factor if $m_n(\sigma_1) \le 1$ gives
-$k \le 1 \le \lfloor (n - 1)/2\rfloor$, $h_1 \le n - 1$, and $h_1 - 1 \le n - 2$.
-\item If $\sigma_2 = v_n$, Theorem~\ref{thm:vn} expresses
+with $0 \le m_n(\sigma_1) \le n - 1$. If $m_n(\sigma_1) \le 1$, take $k = 0$ (sum $0 \le n - 1$);
+if $m_n(\sigma_1) \ge 2$, take $k = 1$ and $h_1 = m_n(\sigma_1) \le n - 1$.
+\item If $\sigma_2 = v_n$, Theorem~\ref{thm:vn} yields
 $\Rtil_{\sigma_1, v_n}(q) = q^{\ell(v_n) - \ell(\sigma_1)} F_{h_n(\sigma_1) - 2}(q^{-2})$
-with $0 \le h_n(\sigma_1) - 2 \le n - 2$. Again omitting the factor if
-$h_n(\sigma_1) - 2 \le 1$ yields $k \le 1 \le \lfloor (n - 1)/2\rfloor$, $h_1 \le n - 2 < n - 1$,
-and $h_1 - 1 \le n - 3 < n - 2$.
+with $0 \le h_n(\sigma_1) - 2 \le n - 2$. If $h_n(\sigma_1) - 2 \le 1$, take $k = 0$
+(sum $0 \le n - 1$); otherwise take $k = 1$ and $h_1 = h_n(\sigma_1) - 2 \le n - 2 < n - 1$.
 \item Otherwise, $\sigma_2 < v_n^*$ and $\sigma_2 \neq v_n$. Let
 $\omega = \omega_{\mathrm{R}}(\sigma_2; \Om_n^*)$ be the rightmost-greedy reduced subword
 of $\Om_n^* = (s_2 s_1)(s_3 s_2)\cdots(s_{n-1} s_{n-2}) s_{n-1}$ representing $\sigma_2$,
-with indicator bits $(a_2, b_2, \dots, a_{n-1}, b_{n-1}, c)$. Because $\sigma_2$ is neither
-$v_n^*$ nor $v_n$, not all $(a_k, b_k)$ equal $(1, 1)$. Let $k \in \{2, \dots, n - 1\}$
-be the smallest index with $(a_k, b_k) \neq (1, 1)$. Set
-$W_1 = \langle s_1, \dots, s_{k-1}\rangle$ and $W_2 = \langle s_k, \dots, s_{n-1}\rangle$.
-We split $\omega$ into a prefix $\omega_1$ and suffix $\omega_2$, setting $v_1, v_2$ to
-their respective evaluations so that $\sigma_2 = v_1 v_2$:
+with indicator bits $(a_2, b_2, \dots, a_{n-1}, b_{n-1}, c)$.
+
+We first observe that $a_j = 1 \implies b_j = 1$ for every $j \in \{2, \dots, n - 1\}$.
+Indeed, suppose for contradiction that $a_j = 1$ and $b_j = 0$ for some $j$. Write
+$\sigma_2 = x y$, where $x \in W_1 = \langle s_1, \dots, s_{j-1}\rangle$ is the product
+of blocks $2, \dots, j - 1$ of $\omega$, and $y \in W_2 = \langle s_j, \dots, s_{n-1}\rangle$
+is the product of the selected $s_j$ at $a_j$, blocks $j + 1, \dots, n - 1$, and $c$.
+The suffix word for $y$ is a subword of $s_j \iota_{j-1}(\Om_{n-j+1}^*) = \iota_{j-1}(s_1 \Om_{n-j+1}^*)$,
+so Lemma~\ref{lem:s1-closure} implies $y \le \iota_{j-1}(v_{n-j+1}^*)$.
+Set $\Theta = \iota_{j-1}(\Om_{n-j+1}^*)$. During the backward scan of $\Theta$ on
+$\sigma_2 = x y$, Theorem~\ref{thm:cut}(b) ensures that for every intermediate element
+$z \in W_2$ and every generator $s \in \{s_j, \dots, s_{n-1}\}$, we have
+$x z s < x z \iff z s < z$. Thus scanning $\Theta$ on $x y$ makes precisely the same
+selections as scanning $\Theta$ on $y$, terminating at $x \in W_1$ by Lemma~\ref{lem:greedy}.
+Next, testing the second letter $s_{j-1} \in \{s_1, \dots, s_{j-1}\}$ of block $j$ keeps
+the state inside $W_1$; call this state $p \in W_1$. Since $p$ preserves $\{1, \dots, j\}$
+and fixes $j + 1$, we have $p(j) \le j < j + 1 = p(j + 1)$, so $p s_j > p$, forcing
+$a_j = 0$, a contradiction.
+
+Because $\sigma_2 \notin \{v_n, v_n^*\}$, not all blocks $(a_j, b_j)$ equal $(1, 1)$.
+Let $a \in \{2, \dots, n - 1\}$ be the smallest index with $(a_a, b_a) \neq (1, 1)$
+(written $a$ to distinguish the cut from the factor count $k$). By the observation above,
+we necessarily have $a_a = 0$. Set $W_1 = \langle s_1, \dots, s_{a-1}\rangle$ and
+$W_2 = \langle s_a, \dots, s_{n-1}\rangle$. Split $\omega$ into:
 \begin{itemize}[leftmargin=1.5em]
-\item \emph{Subcase A ($a_k = 0$).} Let $\omega_1$ consist of blocks $2, \dots, k - 1$
-together with $b_k$ (at most $s_{k-1}$), and let $\omega_2$ consist of blocks
-$k + 1, \dots, n - 1$ together with $c$ (the final $s_{n-1}$). Then $\omega_1$ is a subword
-of $\Om_k^*$, so $v_1 \in W_1$ satisfies $v_1 \le v_k^*$. Likewise, $\omega_2$ is a subword
-of $(s_{k+1} s_k)\cdots(s_{n-1} s_{n-2}) s_{n-1} = \iota_{k-1}(\Om_{n-k+1}^*)$ (reducing
-to $s_{n-1} = \iota_{n-2}(\Om_2^*)$ when $k = n - 1$), so $v_2 \in W_2$ satisfies
-$\iota_{k-1}^{-1}(v_2) \le v_{n-k+1}^*$.
-\item \emph{Subcase B ($a_k = 1, b_k = 0$).} Let $\omega_1$ consist of blocks
-$2, \dots, k - 1$, and let $\omega_2$ consist of $a_k$ ($= s_k$), blocks
-$k + 1, \dots, n - 1$, and $c$. Then $\omega_1$ is a subword of $\Om_{k-1}$ (which is $e$
-when $k = 2$), using only generators in $\{s_1, \dots, s_{k-2}\} \subseteq \{s_1, \dots, s_{k-1}\}$,
-so $v_1 \in W_1$ satisfies $v_1 \le v_k^*$ (since $\Om_{k-1}$ is a prefix subword of $\Om_k^*$).
-Meanwhile, $\omega_2$ is a subword of $s_k \cdot \iota_{k-1}(\Om_{n-k+1}^*) = \iota_{k-1}(s_1 \Om_{n-k+1}^*)$,
-so Lemma~\ref{lem:s1-closure} implies $v_2 \in W_2$ and $\iota_{k-1}^{-1}(v_2) \le v_{n-k+1}^*$.
+\item the prefix $\omega_1$ consisting of blocks $2, \dots, a - 1$ (which equals $\Om_a$,
+with $\Om_2 = e$) followed by $b_a$ (at most $s_{a-1}$), evaluating to $v_1 \in W_1$;
+\item the suffix $\omega_2$ consisting of blocks $a + 1, \dots, n - 1$ followed by $c$
+(at most $s_{n-1}$), evaluating to $v_2 \in W_2$.
 \end{itemize}
-In both subcases, $2 \le k \le n - 1$ and $2 \le n - k + 1 \le n - 1$, so both $k$ and
-$n - k + 1$ are strictly smaller than $n$. By Theorem~\ref{thm:cut}(c), $\sigma_1 \le \sigma_2 = v_1 v_2$
-decomposes uniquely as $\sigma_1 = u_1 u_2$ with $u_1 \in W_1$, $u_2 \in W_2$,
-$u_1 \le v_1 \le v_k^*$, and $\iota_{k-1}^{-1}(u_2) \le \iota_{k-1}^{-1}(v_2) \le v_{n-k+1}^*$.
-By Theorem~\ref{thm:cut}(d) and the Coxeter isomorphism $\iota_{k-1}$,
+Then $\omega_1$ is a subword of $\Om_a s_{a-1} = \Om_a^*$, so $v_1 \le v_a^*$. Likewise,
+$\omega_2$ is a subword of $(s_{a+1} s_a)\cdots(s_{n-1} s_{n-2}) s_{n-1} = \iota_{a-1}(\Om_{n-a+1}^*)$
+(reducing to $s_{n-1} = \iota_{n-2}(\Om_2^*)$ when $a = n - 1$), so
+$\bar{v}_2 := \iota_{a-1}^{-1}(v_2) \le v_{n-a+1}^*$. Moreover, $\sigma_2 = v_1 v_2$, and
+both $a$ and $n - a + 1$ lie in $\{2, \dots, n - 1\}$.
+
+By Theorem~\ref{thm:cut}(c), $\sigma_1 \le \sigma_2 = v_1 v_2$ decomposes uniquely as
+$\sigma_1 = u_1 u_2$ with $u_1 \in W_1$, $u_2 \in W_2$, $u_1 \le v_1 \le v_a^*$, and
+$\bar{u}_2 := \iota_{a-1}^{-1}(u_2) \le \bar{v}_2 \le v_{n-a+1}^*$.
+By Theorem~\ref{thm:cut}(d) and the Coxeter isomorphism $\iota_{a-1}$,
 \[
 \Rtil_{\sigma_1, \sigma_2}(q)
-= \Rtil_{u_1, v_1}(q)\,\Rtil_{\iota_{k-1}^{-1}(u_2),\, \iota_{k-1}^{-1}(v_2)}(q).
+= \Rtil_{u_1, v_1}(q)\,\Rtil_{\bar{u}_2, \bar{v}_2}(q).
 \]
-Applying the strong induction hypothesis to $(u_1, v_1)$ in $S_k$ and to
-$(\iota_{k-1}^{-1}(u_2), \iota_{k-1}^{-1}(v_2))$ in $S_{n-k+1}$ gives factor multisets
-$\{h_1', \dots, h_{k_1}'\}$ and $\{h_1'', \dots, h_{k_2}''\}$ with all entries $\ge 2$.
-By Theorem~\ref{thm:cut}(b), the powers of $q$ add to
+Applying the strong induction hypothesis to $(u_1, v_1)$ in $S_a$ and to
+$(\bar{u}_2, \bar{v}_2)$ in $S_{n-a+1}$ yields factor multisets $\{h_1', \dots, h_{k_1}'\}$
+and $\{h_1'', \dots, h_{k_2}''\}$ (all entries $\ge 2$) with
+$\sum_{i=1}^{k_1} h_i' \le a - 1$ and $\sum_{j=1}^{k_2} h_j'' \le n - a$.
+By Theorem~\ref{thm:cut}(b), the exponents of $q$ add to
 \[
 \bigl(\ell(v_1) - \ell(u_1)\bigr) + \bigl(\ell(v_2) - \ell(u_2)\bigr)
 = \ell(v_1 v_2) - \ell(u_1 u_2) = \ell(\sigma_2) - \ell(\sigma_1).
 \]
-The union of the two factor multisets satisfies:
-\begin{align*}
-k_1 + k_2 &\le \left\lfloor \frac{k - 1}{2}\right\rfloor + \left\lfloor \frac{n - k}{2}\right\rfloor
-\le \left\lfloor \frac{n - 1}{2}\right\rfloor,\\
-\max(h_i', h_j'') &\le \max(k - 1, n - k) \le n - 2 < n - 1,\\
-\sum (h_i' - 1) + \sum (h_j'' - 1) &\le (k - 2) + (n - k - 1) = n - 3 < n - 2.
-\end{align*}
-This completes the induction and proves the theorem. \qedhere
+Taking the multiset union gives $k = k_1 + k_2$ factors (all $\ge 2$) whose sum satisfies
+\[
+\sum_{i=1}^{k_1} h_i' + \sum_{j=1}^{k_2} h_j'' \le (a - 1) + (n - a) = n - 1. \qedhere
+\]
 \end{itemize}
 \end{proof}
 
-The proof of Theorem~\ref{thm:main} directly yields a constructive polynomial-time
+The proof of Theorem~\ref{thm:main} directly yields an explicit $O(n^2)$-time recursive
 algorithm computing the exact factor multiset for any $e \le \sigma_1 \le \sigma_2 \le v_n^*$.
 
 \begin{algorithm}[Exact $q$-Fibonacci Factorization]\label{alg:factors}
@@ -724,13 +796,24 @@ Given $n \ge 2$ and $e \le u \le v \le v_n^*$:
 and return $\{m\}$ if $m \ge 2$, else $\emptyset$.
 \item If $v = v_n^*$, compute $m = m_n(u)$ as in Theorem~\ref{thm:vnstar}, and return
 $\{m\}$ if $m \ge 2$, else $\emptyset$.
-\item Otherwise, compute $\omega_{\mathrm{R}}(v; \Om_n^*)$, let $k \in \{2, \dots, n - 1\}$
-be the smallest index with $(a_k, b_k) \neq (1, 1)$, decompose $v = v_1 \iota_{k-1}(\bar{v}_2)$
-and $u = u_1 \iota_{k-1}(\bar{u}_2)$ uniquely in $W_1 W_2$ (where $i_a$ is the unique index
-$\ge k$ with entry $\le k$), and return the multiset union of the recursive outputs on
-$(u_1, v_1)$ in $S_k$ and $(\bar{u}_2, \bar{v}_2)$ in $S_{n-k+1}$.
+\item Otherwise, compute $\omega_{\mathrm{R}}(v; \Om_n^*)$, let $a \in \{2, \dots, n - 1\}$
+be the smallest index with $(a_a, b_a) \neq (1, 1)$. For each $w \in \{u, v\}$, let
+$i_a(w)$ be the unique index $i \ge a$ with $w(i) \le a$, and define $w_1 \in S_a$ and
+$\bar{w}_2 \in S_{n-a+1}$ by
+\[
+w_1(j) = \begin{cases} w(j) & j < a,\\ w(i_a(w)) & j = a, \end{cases}
+\qquad
+\bar{w}_2(j) = \begin{cases} 1 & a + j - 1 = i_a(w),\\ w(a + j - 1) - a + 1 & \text{otherwise.} \end{cases}
+\]
+Return the multiset union of the recursive outputs on $(u_1, v_1)$ in $S_a$ and
+$(\bar{u}_2, \bar{v}_2)$ in $S_{n-a+1}$.
 \end{enumerate}
 \end{algorithm}
+
+Because every recursive call splits $n$ into $a$ and $n - a + 1$ with
+$(a - 1) + (n - a) = n - 1$, the recursion tree has at most $n - 1$ leaves and at most
+$2n - 3$ nodes. Each node performs one scan of length at most $2n - 3$ and one linear
+array split, requiring $O(n)$ elementary operations, for a total running time of $O(n^2)$.
 
 \section{Corollaries: Ordinary \texorpdfstring{$R$}{R}-Polynomials and Real-Rootedness}\label{sec:corollaries}
 
@@ -741,7 +824,7 @@ polynomial
 \]
 For example, $\tilde{f}_2(q) = q^2 - q + 1$, $\tilde{f}_3(q) = q^2 + 1$,
 $\tilde{f}_4(q) = q^4 - q^3 + q^2 - q + 1$, and
-$\tilde{f}_5(q) = (q^2 - q + 1)(q^2 + 1)$.
+$\tilde{f}_5(q) = q^4 + q^2 + 1 = (q^2 - q + 1)(q^2 + q + 1)$.
 
 \begin{corollary}[Ordinary Kazhdan-Lusztig $R$-Polynomials]\label{cor:rord}
 For all $n \ge 2$ and all $e \le \sigma_1 \le \sigma_2 \le v_n^*$, let
@@ -779,23 +862,35 @@ is real-rooted with all zeros lying strictly in $(-\infty, -1/4)$.
 \end{corollary}
 
 \begin{proof}
-Solving the linear recurrence $F_m(t) = F_{m-1}(t) + t F_{m-2}(t)$ with $F_0 = F_1 = 1$
-gives $F_m(t) = (\alpha^{m+1} - \beta^{m+1})/(\alpha - \beta)$, where $\alpha, \beta$ are
-the roots of $z^2 - z - t = 0$ (so $\alpha + \beta = 1$ and $\alpha\beta = -t$).
-A nonzero $t \in \mathbb{C}$ satisfies $F_m(t) = 0$ precisely when
-$\alpha/\beta = e^{2\pi i j/(m+1)}$ for some $1 \le j \le m$ with $\alpha \neq \beta$
-(and $\alpha \neq -\beta$, since $\alpha + \beta = 1$). Then
+For $m \in \{0, 1\}$, both sides of~\eqref{eq:cheb} equal $1$. Assume $m \ge 2$.
+First note the repeated-root value $t = -1/4$: an immediate induction from
+$F_0(-1/4) = F_1(-1/4) = 1$ and $F_m(-1/4) = F_{m-1}(-1/4) - \frac{1}{4} F_{m-2}(-1/4)$
+gives
 \[
--\frac{1}{t} = \frac{(\alpha + \beta)^2}{\alpha\beta}
-= \frac{\alpha}{\beta} + 2 + \frac{\beta}{\alpha}
-= 2 + 2\cos\!\frac{2\pi j}{m + 1}
-= 4\cos^2\!\frac{j\pi}{m + 1}.
+F_m(-1/4) = \frac{m + 1}{2^m} > 0,
 \]
-The indices $1 \le j \le \lfloor m/2\rfloor$ give $\lfloor m/2\rfloor$ distinct real roots
-$t_j = -1/\bigl(4\cos^2(j\pi/(m+1))\bigr) \in (-\infty, -1/4)$ because
-$0 < \cos^2(j\pi/(m+1)) < 1$. Since $\deg F_m = \lfloor m/2\rfloor$ and $F_m(0) = 1$,
-identity~\eqref{eq:cheb} follows, and the claim for $P_{\sigma_1,\sigma_2}(t)$ follows
-immediately from Theorem~\ref{thm:main}.
+so $t = -1/4$ is not a root. For $t \neq -1/4$, the quadratic $z^2 - z - t = 0$ has
+distinct roots $\alpha, \beta$ satisfying $\alpha + \beta = 1$ and $\alpha\beta = -t$,
+and solving the linear recurrence yields
+\[
+F_m(t) = \frac{\alpha^{m+1} - \beta^{m+1}}{\alpha - \beta}.
+\]
+For each integer $1 \le j \le \lfloor m/2 \rfloor$, set $\theta_j = j\pi/(m + 1) \in (0, \pi/2)$
+and $t_j = -1/(4\cos^2\theta_j)$. Define
+\[
+\alpha_j = \frac{e^{i\theta_j}}{2\cos\theta_j}, \qquad
+\beta_j = \frac{e^{-i\theta_j}}{2\cos\theta_j}.
+\]
+Then $\alpha_j + \beta_j = 1$, $\alpha_j\beta_j = 1/(4\cos^2\theta_j) = -t_j$, and
+$\alpha_j \neq \beta_j$ (since $\sin\theta_j > 0$), so $t_j \neq -1/4$. Moreover,
+\[
+\alpha_j^{m+1} = \frac{(-1)^j}{(2\cos\theta_j)^{m+1}} = \beta_j^{m+1},
+\]
+so $F_m(t_j) = 0$. Because $\cos^2\theta$ is strictly decreasing on $(0, \pi/2)$, the
+$\lfloor m/2 \rfloor$ real roots $t_1, \dots, t_{\lfloor m/2 \rfloor}$ are pairwise
+distinct and satisfy $t_j < -1/4$ (since $0 < \cos^2\theta_j < 1$). Since
+$\deg F_m = \lfloor m/2 \rfloor$ and $F_m(0) = 1$, identity~\eqref{eq:cheb} follows, and
+the statement for $P_{\sigma_1,\sigma_2}(t)$ follows immediately from Theorem~\ref{thm:main}.
 \end{proof}
 
 \section{Computational Verification and Lean 4 Formalization}\label{sec:verification}
@@ -803,45 +898,64 @@ immediately from Theorem~\ref{thm:main}.
 We separate four distinct layers of evidence in the companion repository:
 \begin{enumerate}[leftmargin=1.8em]
 \item \textbf{Analytical proofs (Sections~\ref{sec:prelim} through~\ref{sec:corollaries}):}
-Theorems~\ref{thm:cut}, \ref{thm:vn}, \ref{thm:vnstar}, and~\ref{thm:main}, together with
-Lemmas~\ref{lem:greedy} through~\ref{lem:s1-closure} and Corollaries~\ref{cor:rord} and~\ref{cor:cheb},
-are completely proved by hand for all $n \ge 2$ without reliance on any computation.
-\item \textbf{Exact zero-float finite integer checks} (\texttt{scripts/verify\_zero\_float.py},\\ \texttt{tests/test\_cfgz.py}):
-Using exact arbitrary-precision integer polynomials in $\mathbb{Z}[q]$ and $\mathbb{Z}[t]$
-(AST-audited with counts $(0, 0, 0)$ for float literals, float calls, and banned numeric
-imports on both scripts), we exhaustively checked:
+All analytical results are proved for their stated parameter ranges using standard
+elementary Coxeter-theoretic properties and without reliance on any computation;
+Theorem~\ref{thm:main} holds unconditionally for all $n \ge 2$.
+\item \textbf{Exact finite integer checks} (\texttt{scripts/verify\_zero\_float.py},\\
+\texttt{tests/test\_cfgz.py}):
+All polynomial computations use arbitrary-precision Python integers in $\mathbb{Z}[q]$
+and $\mathbb{Z}[t]$. A supplementary AST audit inspects
+\texttt{scripts/verify\_zero\_float.py}, \texttt{scripts/check\_tex\_parity.py}, and
+\texttt{tests/test\_cfgz.py} and reports counts $(0, 0, 0, 0, 0)$ for float/complex
+literals, explicit \texttt{float}/\texttt{complex} calls, banned numeric imports
+(\texttt{math}, \texttt{cmath}, \texttt{numpy}, \texttt{scipy}, \texttt{mpmath},
+\texttt{decimal}), true division (\texttt{/}), and negative exponentiation. The verified
+domains are:
 \begin{itemize}[leftmargin=1.5em]
-\item Theorem~\ref{thm:cut} on $4{,}047$ pairs in $S_3 \cdot S_4$ ($a = 3, n = 6$),
-$4{,}047$ pairs in $S_4 \cdot S_3$ ($a = 4, n = 6$), and $1{,}305$ pairs in $S_2 \cdot S_5$
-($a = 2, n = 6$, $\ell(v_2) \le 4$);
-\item Theorem~\ref{thm:main} and Algorithm~\ref{alg:factors} (plus all three parameter
-bounds) on every pair $e \le \sigma_1 \le \sigma_2 \le v_n^*$ for $2 \le n \le 7$
-(summarized in Table~\ref{tab:enum}), and on all $149{,}021$ pairs in $[e, v_8]$;
-\item Corollary~\ref{cor:rord} directly against the ordinary recurrence~\eqref{eq:rord-rec}
-on all $5{,}519$ pairs in $[e, v_n^*]$ for $2 \le n \le 6$;
-\item Lemmas~\ref{lem:hblock} through~\ref{lem:right-s} and Theorem~\ref{thm:vnstar} on all
-elements of $[e, v_n]$ and $[e, v_n^*]$ for $3 \le n \le 8$.
+\item Lemma~\ref{lem:hblock}: verified on all reduced subwords of $\Om_m$ for
+$3 \le m \le 7$ ($4, 15, 55, 200, 725$ subwords, respectively) and on the canonical
+rightmost-greedy subword for all elements of $[e, v_8]$;
+\item Lemmas~\ref{lem:boundary1}, \ref{lem:hshift}, and~\ref{lem:right-s}: verified on
+all elements of $[e, v_n]$ for $3 \le n \le 8$ satisfying each lemma's hypothesis;
+\item Theorem~\ref{thm:vnstar} and the property $a_j = 1 \implies b_j = 1$ of
+$\omega_{\mathrm{R}}(v; \Om_n^*)$: verified on all elements of $[e, v_n^*]$ for
+$3 \le n \le 8$;
+\item Theorem~\ref{thm:cut}(a), (b), and (d): verified on all pairs
+$(u_1, v_1, u_2, v_2)$ with $u_1 \le v_1$ and $u_2 \le v_2$ for $S_3 \cdot S_4$
+($a = 3, n = 6$; $4{,}047$ instances), $S_4 \cdot S_3$ ($a = 4, n = 6$; $4{,}047$ instances),
+and $S_2 \cdot S_5$ with $\ell(v_2) \le 4$ ($a = 2, n = 6$; $1{,}305$ instances);
+\item Theorem~\ref{thm:main} and Algorithm~\ref{alg:factors} (together with
+$\sum_{i=1}^k h_i \le n - 1$ and the three deduced bounds): verified against the direct
+recurrence~\eqref{eq:rtilde-rec} on every pair $e \le \sigma_1 \le \sigma_2 \le v_n^*$
+for $2 \le n \le 7$ ($34{,}426$ pairs total; Table~\ref{tab:enum}) and on every pair
+$e \le \sigma_1 \le \sigma_2 \le v_8$ ($149{,}021$ pairs);
+\item Corollary~\ref{cor:rord} (and the explicit examples $\tilde{f}_2, \dots, \tilde{f}_5$):
+verified directly against the ordinary recurrence~\eqref{eq:rord-rec} on all $5{,}519$
+pairs in $[e, v_n^*]$ for $2 \le n \le 6$.
 \end{itemize}
 All \texttt{pytest -W error} tests ($6/6$) pass.
 \item \textbf{High-precision numerical cross-check (\texttt{scripts/hp\_check.py}):}
-A separate 50-digit \texttt{mpmath} script cross-checks the Chebyshev formula~\eqref{eq:cheb}
-for $2 \le m \le 15$ (maximum relative error $8.63044 \times 10^{-51}$) and evaluates
-the ten witness rows in Table~\ref{tab:examples} at $q = 1.73205080756887729352$
-(maximum relative error $4.4557 \times 10^{-51}$). This is strictly a high-precision
-numerical cross-check and does not establish exactness.
+A separate 50-digit \texttt{mpmath} script cross-checks equation~\eqref{eq:cheb} for
+$2 \le m \le 15$ at $t \in \{0.37, -0.5, 2.71828182845904523536\}$ using the normalized
+absolute error $E(x, y) = |x - y| / \max(1, |x|)$ (maximum $8.63044 \times 10^{-51}$;
+at the $4$ exact zeros $F_3(-1/2) = F_7(-1/2) = F_{11}(-1/2) = F_{15}(-1/2) = 0$, the
+maximum absolute error is $1.33638 \times 10^{-51}$), and cross-checks Table~\ref{tab:examples}
+at $q = 1.73205080756887729352$ (maximum normalized absolute error $4.4557 \times 10^{-51}$).
+This is strictly a high-precision numerical cross-check and does not establish exactness.
 \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization (\texttt{lean/CFGZ.lean}, \texttt{lean/AuditAxioms.lean}):}
 Compiled with \texttt{-DwarningAsError=true} and rechecked with \texttt{leanchecker --fresh CFGZ}
 (exit code $0$), using no \texttt{Mathlib}, no \texttt{sorry}, and no \texttt{native\_decide}.
 It formalizes exact integer polynomial arithmetic, all-$m$ $q$-Fibonacci polynomial properties
 (including injectivity for $m \ge 1$), all-list closure of $q$-Fibonacci products, the
-all-$W$ abstract parabolic-cut multiplicativity theorem \texttt{CFGZ.rTilde\_parabolic\_cut},
-all-$n$ combinatorial bound lemmas, ordinary-$R$ clearing identities for $F_2, F_3, F_4$,
-and exact kernel-checked witness identities up to $n = 7$ (including all $18$ elements of
-$[e, v_4^*]$). It does \emph{not} formalize the full symmetric-group induction of
-Theorems~\ref{thm:vn} through~\ref{thm:main} or the complex-analytic proof of Corollary~\ref{cor:cheb}.
-All $42$ audited declarations depend only on subsets of the standard Lean axioms
-$\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (with $4$ using no axioms);
-the complete verbatim list is given in Table~\ref{tab:lean}.
+abstract parabolic-cut multiplicativity theorem \texttt{CFGZ.rTilde\_parabolic\_cut}
+(see Section~\ref{sec:cut} for its assumed hypotheses), all-$n$ combinatorial bound lemmas,
+ordinary-$R$ clearing identities for $F_2, F_3, F_4$, and exact kernel-checked witness
+identities up to $n = 7$ (including all $18$ elements of $[e, v_4^*]$). It does \emph{not}
+formalize Theorem~\ref{thm:cut}(a) through~(c) for $S_n$, the symmetric-group inductions of
+Theorems~\ref{thm:vn} through~\ref{thm:main}, or the complex-analytic proof of
+Corollary~\ref{cor:cheb}. All $42$ audited declarations depend only on subsets of the
+standard Lean axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$
+(with $4$ using no axioms); the complete verbatim list is given in Table~\ref{tab:lean}.
 \end{enumerate}
 
 \begin{table}[ht]
@@ -858,7 +972,7 @@ $[e, v_5^*]$ & $54$ & $743$ & $5$ & $2$ & $4$ & $3$ \\
 $[e, v_6^*]$ & $162$ & $4635$ & $7$ & $2$ & $5$ & $4$ \\
 $[e, v_7^*]$ & $486$ & $28907$ & $11$ & $3$ & $6$ & $5$ \\
 \midrule
-$[e, v_8]$ & $1394$ & $149021$ & $11$ & n/a & n/a & n/a \\
+$[e, v_8]$ & $1394$ & $149021$ & $11$ & $3$ & $6$ & $5$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -926,8 +1040,7 @@ Exact witnesses, $n \le 7$ (12) &
 \texttt{CFGZ.all\_v4star\_interval\_verified}, \texttt{CFGZ.v4star\_interval\_count} \\
 \addlinespace
 Ordinary-$R$ clearing (3) &
-\texttt{CFGZ.ord\_r\_cleared\_f2}, \texttt{CFGZ.ord\_r\_cleared\_f3},
-\texttt{CFGZ.ord\_r\_cleared\_f4} \\
+\texttt{CFGZ.ord\_r\_cleared\_f2}, \texttt{CFGZ.ord\_r\_cleared\_f3}, \texttt{CFGZ.ord\_r\_cleared\_f4} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -935,43 +1048,51 @@ Ordinary-$R$ clearing (3) &
 \appendix
 \section{Reproducibility and Scope Details}\label{app:repro}
 
-\subsection{Finite Verification Domains}
+\subsection{Toolchain and Finite Verification Domains}
+Environment used for verification: Python~3.12.3, \texttt{pytest}~9.2.0,
+\texttt{mpmath} (50-digit precision), Lean~4.36.0 (\texttt{leanprover/lean4:v4.36.0}).
 \begin{itemize}[leftmargin=1.8em]
 \item \texttt{scripts/verify\_zero\_float.py}:
 \begin{itemize}[leftmargin=1.5em]
-\item Parabolic-cut checks (Theorem~\ref{thm:cut}): all $v_1 \in S_3, v_2 \in S_4, u_1 \le v_1, u_2 \le v_2$
+\item Lemma~\ref{lem:hblock}: all reduced subwords of $\Om_m$ for $3 \le m \le 7$
+($4, 15, 55, 200, 725$ subwords) and canonical subwords for $[e, v_8]$.
+\item Theorem~\ref{thm:cut}(a), (b), and (d): all $v_1 \in S_3, v_2 \in S_4, u_1 \le v_1, u_2 \le v_2$
 at $a = 3, n = 6$ ($4{,}047$ pairs); all $v_1 \in S_4, v_2 \in S_3, u_1 \le v_1, u_2 \le v_2$
 at $a = 4, n = 6$ ($4{,}047$ pairs); and all $v_1 \in S_2, v_2 \in S_5$ with $\ell(v_2) \le 4$
 and $u_1 \le v_1, u_2 \le v_2$ at $a = 2, n = 6$ ($1{,}305$ pairs).
 \item Full intervals $[e, v_n^*]$ for $2 \le n \le 7$: all pairs $e \le u \le v \le v_n^*$
 ($34{,}426$ pairs total; exact counts in Table~\ref{tab:enum}).
-\item Full interval $[e, v_8]$: all pairs $e \le u \le v \le v_8$ ($149{,}021$ pairs).
+\item Full interval $[e, v_8]$: all pairs $e \le u \le v \le v_8$ ($149{,}021$ pairs;
+maxima recorded in Table~\ref{tab:enum}).
 \item Ordinary $R$-polynomial check (Corollary~\ref{cor:rord}): all pairs
 $e \le u \le v \le v_n^*$ for $2 \le n \le 6$ ($5{,}519$ pairs).
-\item Structural lemmas (Lemmas~\ref{lem:hblock} through~\ref{lem:right-s}) and Theorem~\ref{thm:vnstar}:
-all elements of $[e, v_n]$ and $[e, v_n^*]$ for $3 \le n \le 8$.
+\item Lemmas~\ref{lem:boundary1}, \ref{lem:hshift}, and~\ref{lem:right-s} on all elements
+of $[e, v_n]$ satisfying each hypothesis ($3 \le n \le 8$), and Theorem~\ref{thm:vnstar}
+plus $a_j = 1 \implies b_j = 1$ on all elements of $[e, v_n^*]$ ($3 \le n \le 8$).
 \end{itemize}
 \item \texttt{scripts/hp\_check.py}: $50$-digit \texttt{mpmath} numerical cross-check of
 equation~\eqref{eq:cheb} for $2 \le m \le 15$ at $t \in \{0.37, -0.5, 2.71828182845904523536\}$
-and of Table~\ref{tab:examples} at $q = 1.73205080756887729352$.
+(normalized absolute error $E(x,y) = |x-y|/\max(1,|x|)$) and of Table~\ref{tab:examples}
+at $q = 1.73205080756887729352$.
 \item \texttt{tests/test\_cfgz.py}: $6$ unit tests run under \texttt{pytest -W error}.
 \item \texttt{scripts/check\_tex\_parity.py}: parses the actual cells of Tables~\ref{tab:enum},
-\ref{tab:examples}, and~\ref{tab:lean} and verifies exact agreement with
-\texttt{results/verification.json}, \texttt{results/hp\_check.json}, and\\
-\texttt{results/axiom\_audit.log}.
+\ref{tab:examples}, and~\ref{tab:lean} and verifies exact agreement with either committed
+or freshly regenerated \texttt{results/verification.json}, \texttt{results/hp\_check.json},
+and \texttt{results/axiom\_audit.log}.
 \end{itemize}
 
 \subsection{Artifact Checksums and Commands}
-All repository files are stored with LF line endings via \texttt{.gitattributes}
-(\texttt{* text=auto eol=lf}) and checksummed in \texttt{SHA256SUMS}. To reproduce all
-checks from the repository root:
+Tracked repository files (excluding \texttt{.gitignore} and \texttt{SHA256SUMS} itself)
+are stored with LF line endings via \texttt{.gitattributes} (\texttt{* text=auto eol=lf})
+and checksummed in \texttt{SHA256SUMS}. To reproduce all checks from the repository root:
 \begin{verbatim}
 python scripts/verify_zero_float.py
 python scripts/hp_check.py
 pytest -W error -v
 python scripts/check_tex_parity.py
-cd lean && lake build && lake env lean AuditAxioms.lean
-cd lean && lake env leanchecker --fresh CFGZ
+(cd lean && lake build && lake env lean AuditAxioms.lean)
+(cd lean && lake env leanchecker --fresh CFGZ)
+sha256sum -c SHA256SUMS
 \end{verbatim}
 
 \begin{thebibliography}{9}
