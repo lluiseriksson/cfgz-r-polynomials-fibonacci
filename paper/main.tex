@@ -55,8 +55,8 @@ $\widetilde{R}_{u_1 u_2, v_1 v_2}(q) = \widetilde{R}_{u_1, v_1}(q)\widetilde{R}_
 (2) exact single-$q$-Fibonacci formulas on $[e, v_n]$ and $[e, v_n^*]$ via the canonical
 rightmost-greedy subword of $\Omega_n$; and (3) a subword dichotomy showing that for every
 $v \in [e, v_n^*] \setminus \{v_n, v_n^*\}$, the rightmost-greedy subword of $\Omega_n^*$
-splits via a parabolic cut into strictly smaller intervals $[e, v_a^*]$ and
-$[e, v_{n-a+1}^*]$.
+admits a parabolic decomposition into factors belonging, after the appropriate shift, to
+the strictly smaller-rank intervals $[e, v_a^*]$ and $[e, v_{n-a+1}^*]$.
 As consequences, we determine $g(\sigma_1,\sigma_2) = \ell(\sigma_2) - \ell(\sigma_1)$,
 give an explicit $O(n^2)$ recursive algorithm for the factor multiset $\{h_1,\dots,h_k\}$
 with $h_i \ge 2$ ($1 \le i \le k$) satisfying $\sum_{i=1}^k h_i \le n - 1$ (hence
@@ -133,7 +133,8 @@ and Zhong \cite{CFGZ} defined $D(\omega) = \{1 \le t < r : i_t - i_{t+1} = 1\}$,
 $d(\omega) = |D(\omega)|$, and $h(\omega) = n - \ell(\omega) + d(\omega)$. Extending
 Pagliacci's formula $\Rtil_{e, v_n}(q) = q^{2n - 4} F_{n - 2}(q^{-2})$ \cite{Pagliacci},
 they proved $\Rtil_{\sigma, v_n}(q) = q^{2n - \ell(\sigma) - 4} F_{h(\omega) - 2}(q^{-2})$
-for every $\sigma \le v_n$, and posed the following conjecture (abusing notation in
+for every $\sigma \le v_n$ and every reduced subword $\omega$ of $\Om_n$ representing
+$\sigma$, and posed the following conjecture (abusing notation in
 \cite{CFGZ} by writing $\Om_n$ for the permutation $v_n$; verified there for $n \le 9$):
 
 \medskip
@@ -742,7 +743,7 @@ selections as scanning $\Theta$ on $y$, terminating at $x \in W_1$ by Lemma~\ref
 Next, testing the second letter $s_{j-1} \in \{s_1, \dots, s_{j-1}\}$ of block $j$ keeps
 the state inside $W_1$; call this state $p \in W_1$. Since $p$ preserves $\{1, \dots, j\}$
 and fixes $j + 1$, we have $p(j) \le j < j + 1 = p(j + 1)$, so $p s_j > p$, forcing
-$a_j = 0$, a contradiction.
+$a_j = 0$, a contradiction (equivalently, taking $a_j = 1$ with $b_j = 0$ would require the state after scanning $\Theta$ to be $x s_j$, whereas scan invariance forces it to be $x$).
 
 Because $\sigma_2 \notin \{v_n, v_n^*\}$, not all blocks $(a_j, b_j)$ equal $(1, 1)$.
 Let $a \in \{2, \dots, n - 1\}$ be the smallest index with $(a_a, b_a) \neq (1, 1)$
@@ -784,6 +785,28 @@ Taking the multiset union gives $k = k_1 + k_2$ factors (all $\ge 2$) whose sum 
 \]
 \end{itemize}
 \end{proof}
+
+\begin{remark}[Sharpness of the Quantitative Bounds]\label{rem:sharp}
+For every $n \ge 3$, Theorem~\ref{thm:vnstar} gives
+$\Rtil_{e, v_n^*}(q) = q^{2n - 3} F_{n - 1}(q^{-2})$, which simultaneously attains the
+bounds $\sum_{i=1}^k h_i \le n - 1$, $h_i \le n - 1$, and $\sum_{i=1}^k (h_i - 1) \le n - 2$
+(while for $n = 2$ the unique factor multiset is empty, so $\sum h_i = 0 < 1$ and
+$\sum (h_i - 1) = 0 = n - 2$). To see that the factor-count bound
+$k \le \lfloor (n - 1)/2 \rfloor$ is also attained for every $n \ge 2$, set
+$r = \lfloor (n - 1)/2 \rfloor$ and
+\[
+w = \prod_{j=1}^{r} (s_{2j} s_{2j-1} s_{2j}) = \prod_{j=1}^{r} \iota_{2j-2}(v_3^*),
+\]
+which is a subword of $\Om_n^*$ (for each $1 \le j \le r$, take $s_{2j}, s_{2j-1}$ from
+block $2j$ and $s_{2j}$ from block $2j + 1$, or from the final $s_{n-1}$ when $2j = n - 1$).
+Applying Theorem~\ref{thm:cut}(d) repeatedly across the cuts $a = 3, 5, \dots, 2r - 1$
+together with $\Rtil_{e, v_3^*}(q) = q^3 F_2(q^{-2})$ yields
+$\Rtil_{e, w}(q) = q^{3r} F_2(q^{-2})^r$. By Corollary~\ref{cor:cheb}, every $F_m(t)$ with
+$m \ge 3$ has a root strictly distinct from $-1$ (since $\cos^2(\pi/(m+1)) > \cos^2(\pi/3) = 1/4$),
+so no alternative factorization of $F_2(t)^r$ into polynomials $F_m(t)$ ($m \ge 2$) can
+use any factor with $m \ge 3$. Thus $k = r = \lfloor (n - 1)/2 \rfloor$ is sharp for every
+$n \ge 2$.
+\end{remark}
 
 The proof of Theorem~\ref{thm:main} directly yields an explicit $O(n^2)$-time recursive
 algorithm computing the exact factor multiset for any $e \le \sigma_1 \le \sigma_2 \le v_n^*$.
@@ -960,7 +983,7 @@ standard Lean axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quo
 
 \begin{table}[ht]
 \centering
-\caption{Exhaustive finite exact verification of Theorem~\ref{thm:main} on $[e, v_n^*]$ ($2 \le n \le 7$) and $[e, v_8]$ ($n = 8$) via \texttt{scripts/verify\_zero\_float.py} ($0$ failures in every row).}\label{tab:enum}
+\caption{Exhaustive finite exact verification of Theorem~\ref{thm:main} on $[e, v_n^*]$ ($2 \le n \le 7$) and $[e, v_8]$ ($n = 8$) via \texttt{scripts/verify\_zero\_float.py} ($0$ failures in every row). The column $\max h_i$ reports $H(\mathcal{H}) = \max(\mathcal{H} \cup \{0\})$ over all factor multisets $\mathcal{H}$, so it equals $0$ when every multiset is empty ($n = 2$).}\label{tab:enum}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Interval & $|[e, v]|$ & Pairs tested & Distinct multisets & $\max k$ & $\max h_i$ & $\max \sum (h_i - 1)$ \\
